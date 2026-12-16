@@ -9,26 +9,32 @@
 
 using namespace std;
 
-struct Animal {
+class Animal {
     string type;
     string name;
 
+public:
     Animal(const string& type, const string& name)
         : type(type), name(name) {}
     virtual ~Animal() = default;
+
+    const string& getType() const { return type; }
+    const string& getName() const { return name; }
+
     virtual void print() const = 0;
 };
 
 enum class Habitat { River, Sea, Lake };
 
-struct Fish : Animal {
+class Fish : public Animal {
     Habitat habitat;
 
+public:
     Fish(const string& name, Habitat habitat)
         : Animal("рыба", name), habitat(habitat) {}
 
     void print() const override {
-        cout << "Рыба: " << name << ", место обитания: ";
+        cout << "Рыба: " << getName() << ", место обитания: ";
         switch (habitat) {
             case Habitat::River: cout << "река"; break;
             case Habitat::Sea:   cout << "море"; break;
@@ -38,26 +44,28 @@ struct Fish : Animal {
     }
 };
 
-struct Bird : Animal {
+class Bird : public Animal {
     double speed;
 
+public:
     Bird(const string& name, double speed)
         : Animal("птица", name), speed(speed) {}
 
     void print() const override {
-        cout << "Птица: " << name << ", скорость: " << speed << " км/ч\n";
+        cout << "Птица: " << getName() << ", скорость: " << speed << " км/ч\n";
     }
 };
 
-struct Insect : Animal {
+class Insect : public Animal {
     double size;
     string date;
 
+public:
     Insect(const string& name, double size, const string& date)
         : Animal("насекомое", name), size(size), date(date) {}
 
     void print() const override {
-        cout << "Насекомое: " << name << ", размер: " << size
+        cout << "Насекомое: " << getName() << ", размер: " << size
              << " мм, дата обнаружения: " << date << '\n';
     }
 };
@@ -102,8 +110,8 @@ bool removeAnimals(istringstream& in, Animals& animals) {
 
     for (auto it = animals.begin(); it != animals.end();) {
         const Animal& animal = **it;
-        bool match = (field == "тип" && animal.type == value) ||
-                     (field == "название" && animal.name == value);
+        bool match = (field == "тип" && animal.getType() == value) ||
+                     (field == "название" && animal.getName() == value);
 
         // erase возвращает итератор на следующий элемент.
         if (match)

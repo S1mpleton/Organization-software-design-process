@@ -1,0 +1,15 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Практическая 3 — сравнить три версии",
+            "type": "process",
+            "command": "python3",
+            "windows": { "command": "py" },
+            "args": ["-X", "utf8", "analyze.py"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "presentation": { "reveal": "always", "clear": true }
+        }
+    ]
+}

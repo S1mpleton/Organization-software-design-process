@@ -1,0 +1,75 @@
+LLVM (http://llvm.org/):
+  LLVM version 19.1.0
+  Optimized build.
+
+Практическая №1 (d93de62)
+clang-tidy — предупреждений в main.cpp: 12
+main.cpp:13:12: warning: member variable 'type' has public visibility [misc-non-private-member-variables-in-classes]
+   13 |     string type;
+      |            ^
+main.cpp:14:12: warning: member variable 'name' has public visibility [misc-non-private-member-variables-in-classes]
+   14 |     string name;
+      |            ^
+main.cpp:16:45: warning: parameter 'type' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   16 |     Animal(string type, string name) : type(type), name(name) {}
+      |                                             ^
+      |                                             std::move( )
+main.cpp:16:57: warning: parameter 'name' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   16 |     Animal(string type, string name) : type(type), name(name) {}
+      |                                                         ^
+      |                                                         std::move( )
+main.cpp:24:13: warning: member variable 'habitat' has public visibility [misc-non-private-member-variables-in-classes]
+   24 |     Habitat habitat;
+      |             ^
+main.cpp:26:61: warning: parameter 'name' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   26 |     Fish(string name, Habitat habitat) : Animal("рыба", name), habitat(habitat) {}
+      |                                                         ^
+      |                                                         std::move( )
+main.cpp:40:12: warning: member variable 'speed' has public visibility [misc-non-private-member-variables-in-classes]
+   40 |     double speed;
+      |            ^
+main.cpp:42:60: warning: parameter 'name' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   42 |     Bird(string name, double speed) : Animal("птица", name), speed(speed) {}
+      |                                                       ^
+      |                                                       std::move( )
+main.cpp:50:12: warning: member variable 'size' has public visibility [misc-non-private-member-variables-in-classes]
+   50 |     double size;
+      |            ^
+main.cpp:51:12: warning: member variable 'date' has public visibility [misc-non-private-member-variables-in-classes]
+   51 |     string date;
+      |            ^
+main.cpp:54:40: warning: parameter 'name' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   54 |         : Animal("насекомое", name), size(size), date(date) {}
+      |                               ^
+      |                               std::move( )
+main.cpp:54:64: warning: parameter 'date' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   54 |         : Animal("насекомое", name), size(size), date(date) {}
+      |                                                       ^
+      |                                                       std::move( )
+Clang Static Analyzer — предупреждений в main.cpp: 0
+
+После улучшения 1 (3064712)
+clang-tidy — предупреждений в main.cpp: 6
+main.cpp:13:12: warning: member variable 'type' has public visibility [misc-non-private-member-variables-in-classes]
+   13 |     string type;
+      |            ^
+main.cpp:14:12: warning: member variable 'name' has public visibility [misc-non-private-member-variables-in-classes]
+   14 |     string name;
+      |            ^
+main.cpp:25:13: warning: member variable 'habitat' has public visibility [misc-non-private-member-variables-in-classes]
+   25 |     Habitat habitat;
+      |             ^
+main.cpp:42:12: warning: member variable 'speed' has public visibility [misc-non-private-member-variables-in-classes]
+   42 |     double speed;
+      |            ^
+main.cpp:53:12: warning: member variable 'size' has public visibility [misc-non-private-member-variables-in-classes]
+   53 |     double size;
+      |            ^
+main.cpp:54:12: warning: member variable 'date' has public visibility [misc-non-private-member-variables-in-classes]
+   54 |     string date;
+      |            ^
+Clang Static Analyzer — предупреждений в main.cpp: 0
+
+Текущий main.cpp
+clang-tidy — предупреждений в main.cpp: 0
+Clang Static Analyzer — предупреждений в main.cpp: 0
