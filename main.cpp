@@ -13,7 +13,8 @@ struct Animal {
     string type;
     string name;
 
-    Animal(string type, string name) : type(type), name(name) {}
+    Animal(const string& type, const string& name)
+        : type(type), name(name) {}
     virtual ~Animal() = default;
     virtual void print() const = 0;
 };
@@ -23,7 +24,8 @@ enum class Habitat { River, Sea, Lake };
 struct Fish : Animal {
     Habitat habitat;
 
-    Fish(string name, Habitat habitat) : Animal("рыба", name), habitat(habitat) {}
+    Fish(const string& name, Habitat habitat)
+        : Animal("рыба", name), habitat(habitat) {}
 
     void print() const override {
         cout << "Рыба: " << name << ", место обитания: ";
@@ -39,7 +41,8 @@ struct Fish : Animal {
 struct Bird : Animal {
     double speed;
 
-    Bird(string name, double speed) : Animal("птица", name), speed(speed) {}
+    Bird(const string& name, double speed)
+        : Animal("птица", name), speed(speed) {}
 
     void print() const override {
         cout << "Птица: " << name << ", скорость: " << speed << " км/ч\n";
@@ -50,7 +53,7 @@ struct Insect : Animal {
     double size;
     string date;
 
-    Insect(string name, double size, string date)
+    Insect(const string& name, double size, const string& date)
         : Animal("насекомое", name), size(size), date(date) {}
 
     void print() const override {
