@@ -1,0 +1,6 @@
+ADD мышь 1200 Logitech лазерная 5
+ADD клавиатура 2500 "A4 Tech" мембранная USB
+ADD монитор 15000 LG 1920 1080
+PRINT
+REM цена > 2500
+PRINT
