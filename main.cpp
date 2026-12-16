@@ -14,7 +14,7 @@ struct Device {
     string manufacturer;
     int year;
 
-    Device(string type, string manufacturer, int year)
+    Device(const string& type, const string& manufacturer, int year)
         : type(type), manufacturer(manufacturer), year(year) {}
 
     virtual ~Device() = default;
@@ -31,7 +31,7 @@ struct Smartphone : Device {
     string os;
     int memory;
 
-    Smartphone(string manufacturer, int year, string os, int memory)
+    Smartphone(const string& manufacturer, int year, const string& os, int memory)
         : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
 
     void printDetails() const override {
@@ -43,7 +43,7 @@ struct Laptop : Device {
     string cpu;
     int ram;
 
-    Laptop(string manufacturer, int year, string cpu, int ram)
+    Laptop(const string& manufacturer, int year, const string& cpu, int ram)
         : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
 
     void printDetails() const override {
@@ -55,7 +55,7 @@ struct Tablet : Device {
     double screen;
     int battery;
 
-    Tablet(string manufacturer, int year, double screen, int battery)
+    Tablet(const string& manufacturer, int year, double screen, int battery)
         : Device("tablet", manufacturer, year), screen(screen), battery(battery) {}
 
     void printDetails() const override {
