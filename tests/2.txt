@@ -1,0 +1,8 @@
+PRINT
+ADD smartphone Xiaomi 2024 Android 12
+ADD laptop Asus 2019 Core_i5 8
+ADD tablet Huawei 2021 11 7250
+REM type = tablet
+PRINT
+REM year > 2020
+PRINT

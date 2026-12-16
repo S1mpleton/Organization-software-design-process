@@ -1,0 +1,180 @@
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <utility>
+#include <vector>
+
+using namespace std;
+
+struct Device {
+    string type;
+    string manufacturer;
+    int year;
+
+    Device(string type, string manufacturer, int year)
+        : type(type), manufacturer(manufacturer), year(year) {}
+
+    virtual ~Device() = default;
+    virtual void printDetails() const = 0;
+
+    void print() const {
+        cout << type << " | " << manufacturer << " | " << year << " | ";
+        printDetails();
+        cout << '\n';
+    }
+};
+
+struct Smartphone : Device {
+    string os;
+    int memory;
+
+    Smartphone(string manufacturer, int year, string os, int memory)
+        : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
+
+    void printDetails() const override {
+        cout << "OS: " << os << ", memory: " << memory << " GB";
+    }
+};
+
+struct Laptop : Device {
+    string cpu;
+    int ram;
+
+    Laptop(string manufacturer, int year, string cpu, int ram)
+        : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
+
+    void printDetails() const override {
+        cout << "CPU: " << cpu << ", RAM: " << ram << " GB";
+    }
+};
+
+struct Tablet : Device {
+    double screen;
+    int battery;
+
+    Tablet(string manufacturer, int year, double screen, int battery)
+        : Device("tablet", manufacturer, year), screen(screen), battery(battery) {}
+
+    void printDetails() const override {
+        cout << "screen: " << screen << " inches, battery: " << battery << " mAh";
+    }
+};
+
+using Devices = vector<unique_ptr<Device>>;
+
+unique_ptr<Device> readDevice(istringstream& in) {
+    string type, manufacturer;
+    int year;
+    if (!(in >> type >> quoted(manufacturer) >> year) || manufacturer.empty() || year <= 0)
+        return nullptr;
+
+    if (type == "smartphone") {
+        string os;
+        int memory;
+        if (in >> quoted(os) >> memory && !os.empty() && memory > 0)
+            return make_unique<Smartphone>(manufacturer, year, os, memory);
+    } else if (type == "laptop") {
+        string cpu;
+        int ram;
+        if (in >> quoted(cpu) >> ram && !cpu.empty() && ram > 0)
+            return make_unique<Laptop>(manufacturer, year, cpu, ram);
+    } else if (type == "tablet") {
+        double screen;
+        int battery;
+        if (in >> screen >> battery && screen > 0 && battery > 0)
+            return make_unique<Tablet>(manufacturer, year, screen, battery);
+    }
+    return nullptr;
+}
+
+bool removeDevices(istringstream& in, Devices& devices) {
+    string field, op, value;
+    int year = 0;
+    if (!(in >> field >> op))
+        return false;
+
+    if (field == "year" && (op == "<" || op == ">" || op == "=")) {
+        if (!(in >> year))
+            return false;
+    } else if ((field == "manufacturer" || field == "type") && op == "=") {
+        if (!(in >> quoted(value)) || value.empty())
+            return false;
+    } else {
+        return false;
+    }
+    if (!(in >> ws).eof())
+        return false;
+
+    int removed = 0;
+    for (auto it = devices.begin(); it != devices.end();) {
+        const Device& device = **it;
+        bool match = (field == "type" && device.type == value) ||
+                     (field == "manufacturer" && device.manufacturer == value) ||
+                     (field == "year" && op == "<" && device.year < year) ||
+                     (field == "year" && op == ">" && device.year > year) ||
+                     (field == "year" && op == "=" && device.year == year);
+
+        // После удаления итератор указывает на следующий элемент.
+        if (match) {
+            it = devices.erase(it);
+            ++removed;
+        } else {
+            ++it;
+        }
+    }
+    cout << "Removed: " << removed << '\n';
+    return true;
+}
+
+bool execute(const string& line, Devices& devices) {
+    istringstream in(line);
+    string command;
+    if (!(in >> command) || command[0] == '#')
+        return true;
+
+    if (command == "ADD") {
+        auto device = readDevice(in);
+        if (!device || !(in >> ws).eof())
+            return false;
+        devices.push_back(std::move(device));
+    } else if (command == "REM") {
+        return removeDevices(in, devices);
+    } else if (command == "PRINT" && (in >> ws).eof()) {
+        cout << "--- Devices ---\n";
+        if (devices.empty())
+            cout << "Storage is empty\n";
+        for (const auto& device : devices)
+            device->print();
+    } else {
+        return false;
+    }
+    return true;
+}
+
+int main(int argc, char* argv[]) {
+    if (argc != 2) {
+        cerr << "Укажите путь к файлу команд.\n";
+        return 1;
+    }
+    ifstream file(argv[1]);
+    if (!file) {
+        cerr << "Не удалось открыть файл: " << argv[1] << '\n';
+        return 1;
+    }
+
+    Devices devices;
+    string line;
+    int number = 0;
+    bool hasErrors = false;
+    while (getline(file, line)) {
+        ++number;
+        if (!execute(line, devices)) {
+            hasErrors = true;
+            cerr << "Ошибка в строке " << number << ": " << line << '\n';
+        }
+    }
+    return hasErrors || file.bad() ? 1 : 0;
+}

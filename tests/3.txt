@@ -1,0 +1,7 @@
+ADD smartphone "Example Mobile" 2021 Android 64
+ADD laptop Lenovo 2021 "Core i5" 16
+ADD tablet Acer 2022 0 7600
+REM year < 2022 extra
+PRINT
+REM year = 2021
+PRINT
