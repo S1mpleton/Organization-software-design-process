@@ -1,157 +1,154 @@
+#include <algorithm>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
-#include <memory>
+#include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 using namespace std;
 
+struct Smartphone { string os; int memory; };
+struct Laptop { string cpu; int ram; };
+struct Tablet { double screen; int battery; };
+
 struct Device {
-    string type;
     string manufacturer;
     int year;
-
-    Device(string type, string manufacturer, int year)
-        : type(type), manufacturer(manufacturer), year(year) {}
-
-    virtual ~Device() = default;
-    virtual void printDetails() const = 0;
-
-    void print() const {
-        cout << type << " | " << manufacturer << " | " << year << " | ";
-        printDetails();
-        cout << '\n';
-    }
+    variant<Smartphone, Laptop, Tablet> details;
 };
 
-struct Smartphone : Device {
-    string os;
-    int memory;
+using Devices = vector<Device>;
+using Condition = function<bool(const Device&)>;
 
-    Smartphone(string manufacturer, int year, string os, int memory)
-        : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
+string typeOf(const Device& device) {
+    if (holds_alternative<Smartphone>(device.details))
+        return "smartphone";
+    if (holds_alternative<Laptop>(device.details))
+        return "laptop";
+    return "tablet";
+}
 
-    void printDetails() const override {
-        cout << "OS: " << os << ", memory: " << memory << " GB";
-    }
-};
-
-struct Laptop : Device {
-    string cpu;
-    int ram;
-
-    Laptop(string manufacturer, int year, string cpu, int ram)
-        : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
-
-    void printDetails() const override {
-        cout << "CPU: " << cpu << ", RAM: " << ram << " GB";
-    }
-};
-
-struct Tablet : Device {
-    double screen;
-    int battery;
-
-    Tablet(string manufacturer, int year, double screen, int battery)
-        : Device("tablet", manufacturer, year), screen(screen), battery(battery) {}
-
-    void printDetails() const override {
-        cout << "screen: " << screen << " inches, battery: " << battery << " mAh";
-    }
-};
-
-using Devices = vector<unique_ptr<Device>>;
-
-unique_ptr<Device> readDevice(istringstream& in) {
+optional<Device> readDevice(istringstream& in) {
     string type, manufacturer;
     int year;
     if (!(in >> type >> quoted(manufacturer) >> year) || manufacturer.empty() || year <= 0)
-        return nullptr;
+        return nullopt;
 
     if (type == "smartphone") {
         string os;
         int memory;
         if (in >> quoted(os) >> memory && !os.empty() && memory > 0)
-            return make_unique<Smartphone>(manufacturer, year, os, memory);
+            return Device{manufacturer, year, Smartphone{os, memory}};
     } else if (type == "laptop") {
         string cpu;
         int ram;
         if (in >> quoted(cpu) >> ram && !cpu.empty() && ram > 0)
-            return make_unique<Laptop>(manufacturer, year, cpu, ram);
+            return Device{manufacturer, year, Laptop{cpu, ram}};
     } else if (type == "tablet") {
         double screen;
         int battery;
         if (in >> screen >> battery && screen > 0 && battery > 0)
-            return make_unique<Tablet>(manufacturer, year, screen, battery);
+            return Device{manufacturer, year, Tablet{screen, battery}};
     }
-    return nullptr;
+    return nullopt;
 }
 
-bool removeDevices(istringstream& in, Devices& devices) {
-    string field, op, value;
-    int year = 0;
+// Условие REM превращается в функцию проверки одного устройства.
+Condition readCondition(istringstream& in) {
+    string field, op;
     if (!(in >> field >> op))
-        return false;
+        return {};
 
-    if (field == "year" && (op == "<" || op == ">" || op == "=")) {
+    if (field == "year") {
+        int year;
         if (!(in >> year))
-            return false;
-    } else if ((field == "manufacturer" || field == "type") && op == "=") {
+            return {};
+        if (op == "<")
+            return [year](const Device& d) { return d.year < year; };
+        if (op == ">")
+            return [year](const Device& d) { return d.year > year; };
+        if (op == "=")
+            return [year](const Device& d) { return d.year == year; };
+    } else if (op == "=") {
+        string value;
         if (!(in >> quoted(value)) || value.empty())
-            return false;
-    } else {
-        return false;
+            return {};
+        if (field == "manufacturer")
+            return [value](const Device& d) { return d.manufacturer == value; };
+        if (field == "type")
+            return [value](const Device& d) { return typeOf(d) == value; };
     }
-    if (!(in >> ws).eof())
-        return false;
-
-    int removed = 0;
-    for (auto it = devices.begin(); it != devices.end();) {
-        const Device& device = **it;
-        bool match = (field == "type" && device.type == value) ||
-                     (field == "manufacturer" && device.manufacturer == value) ||
-                     (field == "year" && op == "<" && device.year < year) ||
-                     (field == "year" && op == ">" && device.year > year) ||
-                     (field == "year" && op == "=" && device.year == year);
-
-        // После удаления итератор указывает на следующий элемент.
-        if (match) {
-            it = devices.erase(it);
-            ++removed;
-        } else {
-            ++it;
-        }
-    }
-    cout << "Removed: " << removed << '\n';
-    return true;
+    return {};
 }
 
-bool execute(const string& line, Devices& devices) {
+Devices removeMatching(const Devices& devices, const Condition& matches) {
+    Devices result;
+    remove_copy_if(devices.begin(), devices.end(), back_inserter(result), matches);
+    return result;
+}
+
+string describe(const Device& device) {
+    ostringstream out;
+    out << typeOf(device) << " | " << device.manufacturer << " | " << device.year << " | ";
+    if (const auto* phone = get_if<Smartphone>(&device.details)) {
+        out << "OS: " << phone->os << ", memory: " << phone->memory << " GB";
+    } else if (const auto* laptop = get_if<Laptop>(&device.details)) {
+        out << "CPU: " << laptop->cpu << ", RAM: " << laptop->ram << " GB";
+    } else {
+        const auto& tablet = get<Tablet>(device.details);
+        out << "screen: " << tablet.screen << " inches, battery: " << tablet.battery << " mAh";
+    }
+    return out.str();
+}
+
+string formatList(const Devices& devices) {
+    ostringstream out;
+    out << "--- Devices ---\n";
+    if (devices.empty())
+        out << "Storage is empty\n";
+    transform(devices.begin(), devices.end(), ostream_iterator<string>(out, "\n"), describe);
+    return out.str();
+}
+
+struct Result {
+    Devices devices;
+    string output;
+    bool valid;
+};
+
+// Функция работает с локальным списком и не обращается к файлу или консоли.
+Result execute(Devices devices, const string& line) {
     istringstream in(line);
     string command;
     if (!(in >> command) || command[0] == '#')
-        return true;
+        return {std::move(devices), "", true};
 
+    string output;
+    bool valid = false;
     if (command == "ADD") {
         auto device = readDevice(in);
-        if (!device || !(in >> ws).eof())
-            return false;
-        devices.push_back(std::move(device));
+        valid = device && (in >> ws).eof();
+        if (valid)
+            devices.push_back(*device);
     } else if (command == "REM") {
-        return removeDevices(in, devices);
+        auto matches = readCondition(in);
+        valid = matches && (in >> ws).eof();
+        if (valid) {
+            const auto before = devices.size();
+            devices = removeMatching(devices, matches);
+            output = "Removed: " + to_string(before - devices.size()) + "\n";
+        }
     } else if (command == "PRINT" && (in >> ws).eof()) {
-        cout << "--- Devices ---\n";
-        if (devices.empty())
-            cout << "Storage is empty\n";
-        for (const auto& device : devices)
-            device->print();
-    } else {
-        return false;
+        output = formatList(devices);
+        valid = true;
     }
-    return true;
+    return {std::move(devices), output, valid};
 }
 
 int main(int argc, char* argv[]) {
@@ -171,9 +168,13 @@ int main(int argc, char* argv[]) {
     bool hasErrors = false;
     while (getline(file, line)) {
         ++number;
-        if (!execute(line, devices)) {
+        Result result = execute(std::move(devices), line);
+        devices = std::move(result.devices);
+        if (!result.valid) {
             hasErrors = true;
             cerr << "Ошибка в строке " << number << ": " << line << '\n';
+        } else {
+            cout << result.output;
         }
     }
     return hasErrors || file.bad() ? 1 : 0;
