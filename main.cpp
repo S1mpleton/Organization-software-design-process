@@ -1,137 +1,140 @@
+#include <algorithm>
 #include <fstream>
+#include <functional>
 #include <iomanip>
 #include <iostream>
-#include <memory>
+#include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 using namespace std;
 
-struct Animal {
-    string type;
-    string name;
-
-    Animal(string type, string name) : type(type), name(name) {}
-    virtual ~Animal() = default;
-    virtual void print() const = 0;
-};
-
 enum class Habitat { River, Sea, Lake };
 
-struct Fish : Animal {
-    Habitat habitat;
+struct Fish { Habitat habitat; };
+struct Bird { double speed; };
+struct Insect { double size; string date; };
 
-    Fish(string name, Habitat habitat) : Animal("рыба", name), habitat(habitat) {}
-
-    void print() const override {
-        cout << "Рыба: " << name << ", место обитания: ";
-        switch (habitat) {
-            case Habitat::River: cout << "река"; break;
-            case Habitat::Sea:   cout << "море"; break;
-            case Habitat::Lake:  cout << "озеро"; break;
-        }
-        cout << '\n';
-    }
+struct Animal {
+    string name;
+    variant<Fish, Bird, Insect> details;
 };
 
-struct Bird : Animal {
-    double speed;
+using Animals = vector<Animal>;
+using Condition = function<bool(const Animal&)>;
 
-    Bird(string name, double speed) : Animal("птица", name), speed(speed) {}
-
-    void print() const override {
-        cout << "Птица: " << name << ", скорость: " << speed << " км/ч\n";
-    }
-};
-
-struct Insect : Animal {
-    double size;
-    string date;
-
-    Insect(string name, double size, string date)
-        : Animal("насекомое", name), size(size), date(date) {}
-
-    void print() const override {
-        cout << "Насекомое: " << name << ", размер: " << size
-             << " мм, дата обнаружения: " << date << '\n';
-    }
-};
-
-using Animals = vector<unique_ptr<Animal>>;
-
-unique_ptr<Animal> readAnimal(istringstream& in) {
+optional<Animal> readAnimal(istringstream& in) {
     string type, name;
     if (!(in >> type >> quoted(name)) || name.empty())
-        return nullptr;
+        return nullopt;
 
     if (type == "рыба") {
         string place;
         in >> place;
         if (place == "река")
-            return make_unique<Fish>(name, Habitat::River);
+            return Animal{name, Fish{Habitat::River}};
         if (place == "море")
-            return make_unique<Fish>(name, Habitat::Sea);
+            return Animal{name, Fish{Habitat::Sea}};
         if (place == "озеро")
-            return make_unique<Fish>(name, Habitat::Lake);
+            return Animal{name, Fish{Habitat::Lake}};
     } else if (type == "птица") {
         double speed;
         if (in >> speed && speed > 0)
-            return make_unique<Bird>(name, speed);
+            return Animal{name, Bird{speed}};
     } else if (type == "насекомое") {
         double size;
         string date;
         if (in >> size >> date && size > 0)
-            return make_unique<Insect>(name, size, date);
+            return Animal{name, Insect{size, date}};
     }
-    return nullptr;
+    return nullopt;
 }
 
-bool removeAnimals(istringstream& in, Animals& animals) {
+// Условие REM превращается в функцию проверки одного животного.
+Condition readCondition(istringstream& in) {
     string field, op, value;
     if (!(in >> field >> op >> quoted(value)) || op != "=" || value.empty())
-        return false;
-    if (!(in >> ws).eof() || (field != "тип" && field != "название"))
-        return false;
-    if (field == "тип" && value != "рыба" && value != "птица" && value != "насекомое")
-        return false;
+        return {};
 
-    for (auto it = animals.begin(); it != animals.end();) {
-        const Animal& animal = **it;
-        bool match = (field == "тип" && animal.type == value) ||
-                     (field == "название" && animal.name == value);
-
-        // erase возвращает итератор на следующий элемент.
-        if (match)
-            it = animals.erase(it);
-        else
-            ++it;
+    if (field == "название")
+        return [value](const Animal& a) { return a.name == value; };
+    if (field == "тип") {
+        if (value == "рыба")
+            return [](const Animal& a) { return holds_alternative<Fish>(a.details); };
+        if (value == "птица")
+            return [](const Animal& a) { return holds_alternative<Bird>(a.details); };
+        if (value == "насекомое")
+            return [](const Animal& a) { return holds_alternative<Insect>(a.details); };
     }
-    return true;
+    return {};
 }
 
-bool execute(const string& line, Animals& animals) {
+Animals removeMatching(const Animals& animals, const Condition& matches) {
+    Animals result;
+    remove_copy_if(animals.begin(), animals.end(), back_inserter(result), matches);
+    return result;
+}
+
+string describe(const Animal& animal) {
+    ostringstream out;
+    if (const auto* fish = get_if<Fish>(&animal.details)) {
+        out << "Рыба: " << animal.name << ", место обитания: ";
+        switch (fish->habitat) {
+            case Habitat::River: out << "река"; break;
+            case Habitat::Sea:   out << "море"; break;
+            case Habitat::Lake:  out << "озеро"; break;
+        }
+    } else if (const auto* bird = get_if<Bird>(&animal.details)) {
+        out << "Птица: " << animal.name << ", скорость: " << bird->speed << " км/ч";
+    } else {
+        const auto& insect = get<Insect>(animal.details);
+        out << "Насекомое: " << animal.name << ", размер: " << insect.size
+            << " мм, дата обнаружения: " << insect.date;
+    }
+    return out.str();
+}
+
+string formatList(const Animals& animals) {
+    ostringstream out;
+    out << "Животных: " << animals.size() << '\n';
+    transform(animals.begin(), animals.end(), ostream_iterator<string>(out, "\n"), describe);
+    return out.str();
+}
+
+struct Result {
+    Animals animals;
+    string output;
+    bool valid;
+};
+
+// Функция работает с локальным списком и не обращается к файлу или консоли.
+Result execute(Animals animals, const string& line) {
     istringstream in(line);
     string command;
     if (!(in >> command))
-        return true;
+        return {std::move(animals), "", true};
 
+    string output;
+    bool valid = false;
     if (command == "ADD") {
         auto animal = readAnimal(in);
-        if (!animal || !(in >> ws).eof())
-            return false;
-        animals.push_back(std::move(animal));
+        valid = animal && (in >> ws).eof();
+        if (valid)
+            animals.push_back(*animal);
     } else if (command == "REM") {
-        return removeAnimals(in, animals);
+        auto matches = readCondition(in);
+        valid = matches && (in >> ws).eof();
+        if (valid)
+            animals = removeMatching(animals, matches);
     } else if (command == "PRINT" && (in >> ws).eof()) {
-        cout << "Животных: " << animals.size() << '\n';
-        for (const auto& animal : animals)
-            animal->print();
-    } else {
-        return false;
+        output = formatList(animals);
+        valid = true;
     }
-    return true;
+    return {std::move(animals), output, valid};
 }
 
 int main(int argc, char* argv[]) {
@@ -151,9 +154,13 @@ int main(int argc, char* argv[]) {
     bool hasErrors = false;
     while (getline(file, line)) {
         ++number;
-        if (!execute(line, animals)) {
+        Result result = execute(std::move(animals), line);
+        animals = std::move(result.animals);
+        if (!result.valid) {
             hasErrors = true;
             cerr << "Ошибка в строке " << number << ": " << line << '\n';
+        } else {
+            cout << result.output;
         }
     }
     return hasErrors || file.bad() ? 1 : 0;
