@@ -1,0 +1,97 @@
+LLVM (http://llvm.org/):
+  LLVM version 19.1.0
+  Optimized build.
+
+Практическая №1 (256d204)
+clang-tidy — предупреждений в main.cpp: 16
+main.cpp:13:12: warning: member variable 'type' has public visibility [misc-non-private-member-variables-in-classes]
+   13 |     string type;
+      |            ^
+main.cpp:14:12: warning: member variable 'manufacturer' has public visibility [misc-non-private-member-variables-in-classes]
+   14 |     string manufacturer;
+      |            ^
+main.cpp:15:9: warning: member variable 'year' has public visibility [misc-non-private-member-variables-in-classes]
+   15 |     int year;
+      |         ^
+main.cpp:18:16: warning: parameter 'type' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   18 |         : type(type), manufacturer(manufacturer), year(year) {}
+      |                ^
+      |                std::move( )
+main.cpp:18:36: warning: parameter 'manufacturer' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   18 |         : type(type), manufacturer(manufacturer), year(year) {}
+      |                                    ^
+      |                                    std::move(  )
+main.cpp:31:12: warning: member variable 'os' has public visibility [misc-non-private-member-variables-in-classes]
+   31 |     string os;
+      |            ^
+main.cpp:32:9: warning: member variable 'memory' has public visibility [misc-non-private-member-variables-in-classes]
+   32 |     int memory;
+      |         ^
+main.cpp:35:32: warning: parameter 'manufacturer' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   35 |         : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
+      |                                ^
+      |                                std::move(  )
+main.cpp:35:56: warning: parameter 'os' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   35 |         : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
+      |                                                        ^
+      |                                                        std::move( )
+main.cpp:43:12: warning: member variable 'cpu' has public visibility [misc-non-private-member-variables-in-classes]
+   43 |     string cpu;
+      |            ^
+main.cpp:44:9: warning: member variable 'ram' has public visibility [misc-non-private-member-variables-in-classes]
+   44 |     int ram;
+      |         ^
+main.cpp:47:28: warning: parameter 'manufacturer' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   47 |         : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
+      |                            ^
+      |                            std::move(  )
+main.cpp:47:53: warning: parameter 'cpu' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   47 |         : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
+      |                                                     ^
+      |                                                     std::move( )
+main.cpp:55:12: warning: member variable 'screen' has public visibility [misc-non-private-member-variables-in-classes]
+   55 |     double screen;
+      |            ^
+main.cpp:56:9: warning: member variable 'battery' has public visibility [misc-non-private-member-variables-in-classes]
+   56 |     int battery;
+      |         ^
+main.cpp:59:28: warning: parameter 'manufacturer' is passed by value and only copied once; consider moving it to avoid unnecessary copies [performance-unnecessary-value-param]
+   59 |         : Device("tablet", manufacturer, year), screen(screen), battery(battery) {}
+      |                            ^
+      |                            std::move(  )
+Clang Static Analyzer — предупреждений в main.cpp: 0
+
+После улучшения 1 (243e311)
+clang-tidy — предупреждений в main.cpp: 9
+main.cpp:13:12: warning: member variable 'type' has public visibility [misc-non-private-member-variables-in-classes]
+   13 |     string type;
+      |            ^
+main.cpp:14:12: warning: member variable 'manufacturer' has public visibility [misc-non-private-member-variables-in-classes]
+   14 |     string manufacturer;
+      |            ^
+main.cpp:15:9: warning: member variable 'year' has public visibility [misc-non-private-member-variables-in-classes]
+   15 |     int year;
+      |         ^
+main.cpp:31:12: warning: member variable 'os' has public visibility [misc-non-private-member-variables-in-classes]
+   31 |     string os;
+      |            ^
+main.cpp:32:9: warning: member variable 'memory' has public visibility [misc-non-private-member-variables-in-classes]
+   32 |     int memory;
+      |         ^
+main.cpp:43:12: warning: member variable 'cpu' has public visibility [misc-non-private-member-variables-in-classes]
+   43 |     string cpu;
+      |            ^
+main.cpp:44:9: warning: member variable 'ram' has public visibility [misc-non-private-member-variables-in-classes]
+   44 |     int ram;
+      |         ^
+main.cpp:55:12: warning: member variable 'screen' has public visibility [misc-non-private-member-variables-in-classes]
+   55 |     double screen;
+      |            ^
+main.cpp:56:9: warning: member variable 'battery' has public visibility [misc-non-private-member-variables-in-classes]
+   56 |     int battery;
+      |         ^
+Clang Static Analyzer — предупреждений в main.cpp: 0
+
+Текущий main.cpp
+clang-tidy — предупреждений в main.cpp: 0
+Clang Static Analyzer — предупреждений в main.cpp: 0

@@ -9,15 +9,21 @@
 
 using namespace std;
 
-struct Device {
+class Device {
     string type;
     string manufacturer;
     int year;
 
+public:
     Device(const string& type, const string& manufacturer, int year)
         : type(type), manufacturer(manufacturer), year(year) {}
 
     virtual ~Device() = default;
+
+    const string& getType() const { return type; }
+    const string& getManufacturer() const { return manufacturer; }
+    int getYear() const { return year; }
+
     virtual void printDetails() const = 0;
 
     void print() const {
@@ -27,10 +33,11 @@ struct Device {
     }
 };
 
-struct Smartphone : Device {
+class Smartphone : public Device {
     string os;
     int memory;
 
+public:
     Smartphone(const string& manufacturer, int year, const string& os, int memory)
         : Device("smartphone", manufacturer, year), os(os), memory(memory) {}
 
@@ -39,10 +46,11 @@ struct Smartphone : Device {
     }
 };
 
-struct Laptop : Device {
+class Laptop : public Device {
     string cpu;
     int ram;
 
+public:
     Laptop(const string& manufacturer, int year, const string& cpu, int ram)
         : Device("laptop", manufacturer, year), cpu(cpu), ram(ram) {}
 
@@ -51,10 +59,11 @@ struct Laptop : Device {
     }
 };
 
-struct Tablet : Device {
+class Tablet : public Device {
     double screen;
     int battery;
 
+public:
     Tablet(const string& manufacturer, int year, double screen, int battery)
         : Device("tablet", manufacturer, year), screen(screen), battery(battery) {}
 
@@ -111,11 +120,11 @@ bool removeDevices(istringstream& in, Devices& devices) {
     int removed = 0;
     for (auto it = devices.begin(); it != devices.end();) {
         const Device& device = **it;
-        bool match = (field == "type" && device.type == value) ||
-                     (field == "manufacturer" && device.manufacturer == value) ||
-                     (field == "year" && op == "<" && device.year < year) ||
-                     (field == "year" && op == ">" && device.year > year) ||
-                     (field == "year" && op == "=" && device.year == year);
+        bool match = (field == "type" && device.getType() == value) ||
+                     (field == "manufacturer" && device.getManufacturer() == value) ||
+                     (field == "year" && op == "<" && device.getYear() < year) ||
+                     (field == "year" && op == ">" && device.getYear() > year) ||
+                     (field == "year" && op == "=" && device.getYear() == year);
 
         // После удаления итератор указывает на следующий элемент.
         if (match) {
