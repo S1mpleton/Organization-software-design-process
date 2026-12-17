@@ -1,0 +1,8 @@
+Ошибка в строке 3: ADD tablet Acer 2022 0 7600
+Ошибка в строке 4: REM year < 2022 extra
+--- Devices ---
+smartphone | Example Mobile | 2021 | OS: Android, memory: 64 GB
+laptop | Lenovo | 2021 | CPU: Core i5, RAM: 16 GB
+Removed: 2
+--- Devices ---
+Storage is empty

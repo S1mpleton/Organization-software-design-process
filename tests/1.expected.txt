@@ -1,0 +1,11 @@
+--- Devices ---
+smartphone | Samsung | 2023 | OS: Android, memory: 8 GB
+laptop | Lenovo | 2021 | CPU: Ryzen5, RAM: 16 GB
+tablet | Apple | 2022 | screen: 10.9 inches, battery: 7600 mAh
+Removed: 1
+--- Devices ---
+smartphone | Samsung | 2023 | OS: Android, memory: 8 GB
+tablet | Apple | 2022 | screen: 10.9 inches, battery: 7600 mAh
+Removed: 1
+--- Devices ---
+tablet | Apple | 2022 | screen: 10.9 inches, battery: 7600 mAh

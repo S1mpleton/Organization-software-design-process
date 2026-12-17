@@ -1,0 +1,3034 @@
+<!DOCTYPE html>
+<html class="theme-green">
+
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <title>GCC Code Coverage Report</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <style type="text/css">
+:root {
+    font-family: sans-serif;
+    --tab_size: 4;
+}
+
+.theme-green, .theme-blue {
+    --unknown_color: lightgray;
+    --low_color: #FF6666;
+    --medium_color: #F9FD63;
+    --partial_covered_color: var(--medium_color);
+    --uncovered_color: #FF8C8C;
+    --warning_color: orangered;
+    --notTakenBranch_color: red;
+    --notTakenCondition_color: red;
+    --uncheckedDecision_color: darkorange;
+    --notTakenDecision_color: red;
+    --notInvokedCall_color: red;
+    --excluded_color: rgb(255, 241, 229);
+}
+
+.theme-green {
+    --high_color: #85E485;
+    --covered_color: #85E485;
+    --takenBranch_color: green;
+    --takenCondition_color: green;
+    --takenDecision_color: green;
+    --invokedCall_color: green;
+}
+
+.theme-blue {
+    --high_color: #66B4FF;
+    --covered_color: #66B4Ff;
+    --takenBranch_color: blue;
+    --takenCondition_color: blue;
+    --takenDecision_color: blue;
+    --invokedCall_color: blue;
+}
+
+body
+{
+    color: #000000;
+    background-color: #FFFFFF;
+}
+
+h1
+{
+    text-align: center;
+    margin: 0;
+    padding-bottom: 10px;
+    font-size: 20pt;
+    font-weight: bold;
+}
+
+hr
+{
+    background-color: navy;
+    height: 2px;
+    border: 0;
+}
+
+/* Link formats: use maroon w/underlines */
+a:link
+{
+    color: navy;
+    text-decoration: underline;
+}
+a:visited
+{
+    color: maroon;
+    text-decoration: underline;
+}
+
+/*** Summary formats ***/
+
+.summary
+{
+    display: flex;
+    flex-flow: row wrap;
+    max-width: 100%;
+    justify-content: flex-start;
+}
+
+.summary > table
+{
+    flex: 1 0 7em;
+    border: 0;
+}
+
+.summary > :last-child {
+    margin-left: auto;
+}
+
+table.legend
+{
+    color: black;
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: flex-start;
+}
+
+table.legend th[scope=row]
+{
+    font-weight: normal;
+    text-align: right;
+    white-space: nowrap;
+}
+
+table.legend td
+{
+    color: blue;
+    text-align: left;
+    white-space: nowrap;
+    padding-left: 5px;
+}
+
+table.legend td.legend
+{
+    color: black;
+    font-size: 80%;
+}
+
+table.legend td.warning_text
+{
+    color: var(--warning_color);
+}
+
+table.coverage td,
+table.coverage th
+{
+    text-align: right;
+    color: black;
+    font-weight: normal;
+    white-space: nowrap;
+    padding-left: 5px;
+    padding-right: 4px;
+}
+
+table.coverage td
+{
+    background-color: LightSteelBlue;
+}
+
+table.coverage th[scope=row]
+{
+    color: black;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+table.coverage th[scope=col]
+{
+    color: blue;
+    font-weight: normal;
+    white-space: nowrap;
+}
+
+table.legend span
+{
+    margin-right: 4px;
+    padding: 2px;
+}
+
+table.legend span.coverage-unknown,
+table.legend span.coverage-none,
+table.legend span.coverage-low,
+table.legend span.coverage-medium,
+table.legend span.coverage-high
+{
+    padding-left: 3px;
+    padding-right: 3px;
+}
+
+table.legend span.coverage-unknown,
+table.coverage td.coverage-unknown,
+table.file-list td.coverage-unknown
+{
+    background-color: var(--unknown_color) !important;
+}
+
+table.legend span.coverage-none,
+table.legend span.coverage-low,
+table.coverage td.coverage-none,
+table.coverage td.coverage-low,
+table.file-list td.coverage-none,
+table.file-list td.coverage-low
+{
+    background-color: var(--low_color) !important;
+}
+
+table.legend span.coverage-medium,
+table.coverage td.coverage-medium,
+table.file-list td.coverage-medium
+{
+    background-color: var(--medium_color) !important;
+}
+
+table.legend span.coverage-high,
+table.coverage td.coverage-high,
+table.file-list td.coverage-high
+{
+    background-color: var(--high_color) !important;
+}
+/*** End of Summary formats ***/
+/*** Meter formats ***/
+
+/* Common */
+meter {
+    -moz-appearance: none;
+
+    width: 30vw;
+    min-width: 4em;
+    max-width: 15em;
+    height: 0.75em;
+    padding: 0;
+    vertical-align: baseline;
+    margin-top: 3px;
+    /* Outer background for Mozilla */
+    background: none;
+    background-color: whitesmoke;
+}
+
+/* Webkit */
+
+meter::-webkit-meter-bar {
+    /* Outer background for Webkit */
+    background: none;
+    background-color: whitesmoke;
+    height: 0.75em;
+    border-radius: 0px;
+}
+
+meter::-webkit-meter-optimum-value,
+meter::-webkit-meter-suboptimum-value,
+meter::-webkit-meter-even-less-good-value
+{
+    /* Inner shadow for Webkit */
+    border: solid 1px black;
+}
+
+meter.coverage-none::-webkit-meter-optimum-value,
+meter.coverage-low::-webkit-meter-optimum-value
+{
+    background: var(--low_color);
+}
+
+meter.coverage-medium::-webkit-meter-optimum-value
+{
+    background: var(--medium_color);
+}
+
+meter.coverage-high::-webkit-meter-optimum-value
+{
+    background: var(--high_color);
+}
+
+/* Mozilla */
+
+meter::-moz-meter-bar
+{
+    box-sizing: border-box;
+}
+
+meter:-moz-meter-optimum::-moz-meter-bar,
+meter:-moz-meter-sub-optimum::-moz-meter-bar,
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar
+{
+    /* Inner shadow for Mozilla */
+    border: solid 1px black;
+}
+
+meter.coverage-none:-moz-meter-optimum::-moz-meter-bar,
+meter.coverage-low:-moz-meter-optimum::-moz-meter-bar
+{
+    background: var(--low_color);
+}
+
+meter.coverage-medium:-moz-meter-optimum::-moz-meter-bar
+{
+    background: var(--medium_color);
+}
+
+meter.coverage-high:-moz-meter-optimum::-moz-meter-bar
+{
+    background: var(--high_color);
+}
+
+/*** End of Meter formats ***/
+.file-list td, .file-list th {
+    padding: 0 10px;
+    font-weight: bold;
+}
+
+.file-list th[scope^=col]
+{
+    text-align: center;
+    color: white;
+    background-color: SteelBlue;
+    font-size: 120%;
+}
+
+.file-list th[scope=row]
+{
+    text-align: left;
+    color: black;
+    font-family: monospace;
+    font-weight: bold;
+    font-size: 110%;
+}
+
+.file-list tr > td,
+.file-list tr > th {
+    background: aliceblue;
+}
+
+.file-list tr:nth-child(even) > td,
+.file-list tr:nth-child(even) > th {
+    background: LightSteelBlue
+}
+
+.file-list tr:hover > td,
+.file-list tr:hover > th[scope=row]
+{
+    background-color: #ddd;
+}
+td.CoverValue
+{
+    text-align: right;
+    white-space: nowrap;
+}
+
+td.coveredLine,
+span.coveredLine
+{
+    background-color: var(--covered_color) !important;
+}
+
+td.partialCoveredLine,
+span.partialCoveredLine
+{
+    background-color: var(--partial_covered_color) !important;
+}
+
+td.uncoveredLine,
+span.uncoveredLine
+{
+    background-color: var(--uncovered_color) !important;
+}
+
+td.excludedLine,
+span.excludedLine
+{
+    background-color: var(--excluded_color) !important;
+}
+
+.linebranch, .linecondition, .linedecision, .linecall, .linecount, .lineblockids
+{
+    font-family: monospace;
+    border-right: 1px gray solid;
+    background-color: lightgray;
+    white-space: nowrap;
+}
+.linebranch, .linecondition, .linedecision, .linecall
+{
+    text-align: left;
+}
+.linecount
+{
+    text-align: right;
+}
+
+.linebranchDetails, .lineconditionDetails, .linedecisionDetails, .linecallDetails
+{
+    position: relative;
+}
+
+.linebranchSummary, .lineconditionSummary, .linedecisionSummary, .linecallSummary
+{
+    cursor: help;
+    white-space: nowrap;
+}
+
+.linebranchContents, .lineconditionContents, .linedecisionContents, .linecallContents
+{
+    font-family: monospace;
+    font-size: medium;
+    text-align: left;
+    white-space: nowrap;
+    position: absolute;
+    width: 18em;
+    padding: 1em;
+    background: white;
+    border: solid gray 1px;
+    box-shadow: 5px 5px 10px gray;
+    z-index: 1; /* show in front of the table entries */
+}
+
+.excludedBranch
+{
+    color: var(--takenBranch_color) !important;
+}
+
+.takenBranch
+{
+    color: var(--takenBranch_color) !important;
+}
+
+.notTakenBranch
+{
+    color: var(--notTakenBranch_color) !important;
+}
+
+.takenCondition
+{
+    color: var(--takenCondition_color) !important;
+}
+
+.notTakenCondition
+{
+    color: var(--notTakenCondition_color) !important;
+}
+
+.takenDecision
+{
+    color: var(--takenDecision_color) !important;
+}
+
+.notTakenDecision
+{
+    color: var(--notTakenDecision_color) !important;
+}
+
+.uncheckedDecision
+{
+    color: var(--uncheckedDecision_color) !important;
+}
+
+.invokedCall
+{
+    color: var(--invokedCall_color) !important;
+}
+
+.notInvokedCall
+{
+    color: var(--notInvokedCall_color) !important;
+}
+
+.src
+{
+    padding-left: 12px;
+    text-align: left;
+
+    font-family: monospace;
+    white-space: pre;
+
+    tab-size: var(--tab_size);
+    -moz-tab-size: var(--tab_size);
+}
+
+span.takenBranch,
+span.notTakenBranch,
+span.takenDecision,
+span.notTakenDecision,
+span.uncheckedDecision
+{
+    font-family: monospace;
+    font-weight: bold;
+}
+
+pre
+{
+    height : 15px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.listOfFunctions td, .listOfFunctions th {
+    padding: 0 10px;
+}
+.listOfFunctions th
+{
+    text-align: center;
+    color: white;
+    background-color: SteelBlue;
+}
+.listOfFunctions tr > td {
+    background: aliceblue;
+}
+.listOfFunctions tr:nth-child(even) > td {
+    background: LightSteelBlue
+}
+.listOfFunctions tr:hover > td
+{
+    background-color: #ddd;
+}
+.listOfFunctions tr > td > a
+{
+    text-decoration: none;
+    color: inherit;
+}
+
+.source-line
+{
+    height : 15px;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+.lineno
+{
+    background-color: #EFE383;
+    border-right: 1px solid #BBB15F;
+    text-align: right;
+    unicode-bidi: embed;
+    font-family: monospace;
+    white-space: pre;
+}
+
+.lineno > a
+{
+    text-decoration: none;
+    color: inherit;
+}
+
+.file-list
+{
+    margin: 1em auto;
+    border: 0;
+    border-spacing: 1px;
+}
+
+.file-source table
+{
+    border-spacing: 0;
+}
+
+.file-source table td,
+.file-source table th
+{
+    padding: 1px 10px;
+}
+
+.file-source table th
+{
+    font-family: monospace;
+    font-weight: bold;
+}
+
+.file-source table td:last-child
+{
+    width: 100%;
+}
+footer
+{
+    text-align: center;
+    padding-top: 3px;
+}
+
+/* pygments syntax highlighting */
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.hll { background-color: #ffffcc }
+.c { color: #3D7B7B; font-style: italic } /* Comment */
+.err { border: 1px solid #F00 } /* Error */
+.k { color: #008000; font-weight: bold } /* Keyword */
+.o { color: #666 } /* Operator */
+.ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.cp { color: #9C6500 } /* Comment.Preproc */
+.cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.gd { color: #A00000 } /* Generic.Deleted */
+.ge { font-style: italic } /* Generic.Emph */
+.ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.gr { color: #E40000 } /* Generic.Error */
+.gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.gi { color: #008400 } /* Generic.Inserted */
+.go { color: #717171 } /* Generic.Output */
+.gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.gs { font-weight: bold } /* Generic.Strong */
+.gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.gt { color: #04D } /* Generic.Traceback */
+.kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.kp { color: #008000 } /* Keyword.Pseudo */
+.kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.kt { color: #B00040 } /* Keyword.Type */
+.m { color: #666 } /* Literal.Number */
+.s { color: #BA2121 } /* Literal.String */
+.na { color: #687822 } /* Name.Attribute */
+.nb { color: #008000 } /* Name.Builtin */
+.nc { color: #00F; font-weight: bold } /* Name.Class */
+.no { color: #800 } /* Name.Constant */
+.nd { color: #A2F } /* Name.Decorator */
+.ni { color: #717171; font-weight: bold } /* Name.Entity */
+.ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.nf { color: #00F } /* Name.Function */
+.nl { color: #767600 } /* Name.Label */
+.nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.nt { color: #008000; font-weight: bold } /* Name.Tag */
+.nv { color: #19177C } /* Name.Variable */
+.ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.w { color: #BBB } /* Text.Whitespace */
+.mb { color: #666 } /* Literal.Number.Bin */
+.mf { color: #666 } /* Literal.Number.Float */
+.mh { color: #666 } /* Literal.Number.Hex */
+.mi { color: #666 } /* Literal.Number.Integer */
+.mo { color: #666 } /* Literal.Number.Oct */
+.sa { color: #BA2121 } /* Literal.String.Affix */
+.sb { color: #BA2121 } /* Literal.String.Backtick */
+.sc { color: #BA2121 } /* Literal.String.Char */
+.dl { color: #BA2121 } /* Literal.String.Delimiter */
+.sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.s2 { color: #BA2121 } /* Literal.String.Double */
+.se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.sh { color: #BA2121 } /* Literal.String.Heredoc */
+.si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.sx { color: #008000 } /* Literal.String.Other */
+.sr { color: #A45A77 } /* Literal.String.Regex */
+.s1 { color: #BA2121 } /* Literal.String.Single */
+.ss { color: #19177C } /* Literal.String.Symbol */
+.bp { color: #008000 } /* Name.Builtin.Pseudo */
+.fm { color: #00F } /* Name.Function.Magic */
+.vc { color: #19177C } /* Name.Variable.Class */
+.vg { color: #19177C } /* Name.Variable.Global */
+.vi { color: #19177C } /* Name.Variable.Instance */
+.vm { color: #19177C } /* Name.Variable.Magic */
+.il { color: #666 } /* Literal.Number.Integer.Long */
+    </style>
+  </head>
+
+  <body>
+
+    <header>
+      <h1>GCC Code Coverage Report</h1>
+      <hr/>
+<div id="summary" class="summary">
+<div>
+  <table class="legend">
+    <tr>
+      <th scope="row">Directory:</th>
+      <td>./</td>
+    </tr>
+    <tr>
+      <th scope="row">Date:</th>
+      <td>2026-12-17 08:07:45</td>
+    </tr>
+    <tr>
+      <th scope="row">Coverage:</th>
+      <td class="legend">
+        <span class="coverage-low">low: &ge; 0%</span>
+        <span class="coverage-medium">medium: &ge; 75.0%</span>
+        <span class="coverage-high">high: &ge; 90.0%</span>
+      </td>
+    </tr>
+  </table>
+</div>
+
+<div>
+  <table class="coverage">
+    <tr>
+      <th></th>
+      <th scope="col">Exec</th>
+      <th scope="col">Total</th>
+      <th scope="col">Coverage</th>
+    </tr>
+    <tr>
+      <th scope="row">Lines:</th>
+      <td>112</td>
+      <td>112</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Functions:</th>
+      <td>16</td>
+      <td>17</td>
+      <td class="coverage-high">94.1%</td>
+    </tr>
+    <tr>
+      <th scope="row">Branches:</th>
+      <td>233</td>
+      <td>326</td>
+      <td class="coverage-low">71.5%</td>
+    </tr>
+  </table>
+</div></div>
+
+      <hr/>
+    </header>
+    <nav>
+    </nav>
+    <main>
+
+<main id="/" class="js-enabled-hidden">
+  <nav>
+  </nav>
+<table class="file-list">
+  <col/>
+  <colgroup span="3"/>
+  <colgroup span="2"/>
+  <colgroup span="2"/>
+
+  <tr>
+    <th scope="col">File</th>
+    <th scope="colgroup" colspan=3>Lines</th>
+    <th scope="colgroup" colspan=2>Functions</th>
+    <th scope="colgroup" colspan=2>Branches</th>
+  </tr>
+
+
+  <tr>
+    <th scope="row">
+      <a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html">commands.cpp</a>
+    </th>
+    <td>
+      <meter class="coverage-high" min="0" max="100" value="100.0" title="100.0%">100.0</meter>
+    </td>
+    <td class="CoverValue line-coverage coverage-high">100.0%</td>
+    <td class="CoverValue line-coverage coverage-high">82 / 82</td>
+    <td class="CoverValue function-coverage coverage-high">100.0%</td>
+    <td class="CoverValue function-coverage coverage-high">9 / 9</td>
+    <td class="CoverValue branch-coverage coverage-low">73.0%</td>
+    <td class="CoverValue branch-coverage coverage-low">206 / 282</td>
+  </tr>
+
+
+  <tr>
+    <th scope="row">
+      <a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html">commands.h</a>
+    </th>
+    <td>
+      <meter class="coverage-high" min="0" max="100" value="100.0" title="100.0%">100.0</meter>
+    </td>
+    <td class="CoverValue line-coverage coverage-high">100.0%</td>
+    <td class="CoverValue line-coverage coverage-high">11 / 11</td>
+    <td class="CoverValue function-coverage coverage-medium">85.7%</td>
+    <td class="CoverValue function-coverage coverage-medium">6 / 7</td>
+    <td class="CoverValue branch-coverage coverage-low">50.0%</td>
+    <td class="CoverValue branch-coverage coverage-low">1 / 2</td>
+  </tr>
+
+
+  <tr>
+    <th scope="row">
+      <a href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html">main.cpp</a>
+    </th>
+    <td>
+      <meter class="coverage-high" min="0" max="100" value="100.0" title="100.0%">100.0</meter>
+    </td>
+    <td class="CoverValue line-coverage coverage-high">100.0%</td>
+    <td class="CoverValue line-coverage coverage-high">19 / 19</td>
+    <td class="CoverValue function-coverage coverage-high">100.0%</td>
+    <td class="CoverValue function-coverage coverage-high">1 / 1</td>
+    <td class="CoverValue branch-coverage coverage-low">61.9%</td>
+    <td class="CoverValue branch-coverage coverage-low">26 / 42</td>
+  </tr>
+
+</table>  <hr class="js-enabled-hidden"/>
+</main>
+
+<main id="commands.cpp.51631b980a21238ec38a267b52e39560.html" class="js-enabled-hidden">
+  <div id="summary-commands.cpp.51631b980a21238ec38a267b52e39560.html" class="summary js-enabled-hidden">
+<div>
+  <table class="legend">
+    <tr>
+      <th scope="row">Directory:</th>
+      <td>./</td>
+    </tr>
+    <tr>
+      <th scope="row">File:</th>
+      <td>commands.cpp</td>
+    </tr>
+    <tr>
+      <th scope="row">Date:</th>
+      <td>2026-12-17 08:07:45</td>
+    </tr>
+  </table>
+</div>
+<div>
+  <table class="coverage">
+    <tr>
+      <th></th>
+      <th scope="col">Exec</th>
+      <th scope="col">Total</th>
+      <th scope="col">Coverage</th>
+    </tr>
+    <tr>
+      <th scope="row">Lines:</th>
+      <td>82</td>
+      <td>82</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Functions:</th>
+      <td>9</td>
+      <td>9</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Branches:</th>
+      <td>206</td>
+      <td>282</td>
+      <td class="coverage-low">73.0%</td>
+    </tr>
+  </table>
+</div>  </div>
+  <nav>
+<details>
+  <summary>List of functions</summary>
+  <table class="listOfFunctions">
+    <tr>
+      <th>Function (Line)</th>
+      <th>Call count</th>
+      <th>Line coverage</th>
+      <th>Branch coverage</th>
+      <th>Condition coverage</th>
+      <th>Block coverage</th>
+    </tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l26">Laptop::Laptop(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int) (line 26)</a></td><td>called 36 times</td><td>100.0%</td><td>50.0%</td><td>-%</td><td>56.2%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l29">Laptop::printDetails(std::ostream&amp;) const (line 29)</a></td><td>called 31 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l13">Smartphone::Smartphone(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int) (line 13)</a></td><td>called 7 times</td><td>100.0%</td><td>50.0%</td><td>-%</td><td>56.2%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l16">Smartphone::printDetails(std::ostream&amp;) const (line 16)</a></td><td>called 6 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l39">Tablet::Tablet(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int, double, int) (line 39)</a></td><td>called 9 times</td><td>100.0%</td><td>50.0%</td><td>-%</td><td>61.5%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l42">Tablet::printDetails(std::ostream&amp;) const (line 42)</a></td><td>called 5 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l111">execute(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, std::vector&lt;std::unique_ptr&lt;Device, std::default_delete&lt;Device&gt; &gt;, std::allocator&lt;std::unique_ptr&lt;Device, std::default_delete&lt;Device&gt; &gt; &gt; &gt;&amp;, std::ostream&amp;) (line 111)</a></td><td>called 125 times</td><td>100.0%</td><td>72.6%</td><td>-%</td><td>88.7%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l47">readDevice(std::__cxx11::basic_istringstream&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;&amp;) (line 47)</a></td><td>called 67 times</td><td>100.0%</td><td>74.4%</td><td>-%</td><td>83.3%</td></tr>
+    <tr><td><a href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l72">removeDevices(std::__cxx11::basic_istringstream&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt;&amp;, std::vector&lt;std::unique_ptr&lt;Device, std::default_delete&lt;Device&gt; &gt;, std::allocator&lt;std::unique_ptr&lt;Device, std::default_delete&lt;Device&gt; &gt; &gt; &gt;&amp;, std::ostream&amp;) (line 72)</a></td><td>called 21 times</td><td>100.0%</td><td>75.4%</td><td>-%</td><td>91.6%</td></tr>
+  </table>
+</details>
+  </nav>
+<div class="file-source">
+  <table>
+    <tr>
+      <th align="right">Line</th>
+      <th align="right">Branch</th>
+      <th align="right">Exec</th>
+      <th align="left" style="width: 100%;">Source</th>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l1" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l1">1</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">"commands.h"</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l2" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l2">2</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l3" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l3">3</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iomanip&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l4" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l4">4</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;utility&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l5" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l5">5</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l6" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l6">6</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l7" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l7">7</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l8" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l8">8</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">class</span><span class="w"> </span><span class="nc">Smartphone</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l9" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l9">9</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">os</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l10" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l10">10</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">memory</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l11" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l11">11</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l12" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l12">12</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">public</span><span class="o">:</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l13" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l13">13</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">7</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">Smartphone</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">os</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">memory</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l14" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l14">14</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (4&rightarrow;5) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (4&rightarrow;12) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (5&rightarrow;6) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (5&rightarrow;10) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (8&rightarrow;9) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (8&rightarrow;16) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">21</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">Device</span><span class="p">(</span><span class="s">"smartphone"</span><span class="p">,</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">),</span><span class="w"> </span><span class="n">os</span><span class="p">(</span><span class="n">os</span><span class="p">),</span><span class="w"> </span><span class="n">memory</span><span class="p">(</span><span class="n">memory</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l15" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l15">15</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l16" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l16">16</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">6</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">printDetails</span><span class="p">(</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l17" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l17">17</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">6</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"OS: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">os</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", memory: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">memory</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" GB"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l18" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l18">18</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">6</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l19" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l19">19</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l20" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l20">20</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l21" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l21">21</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">class</span><span class="w"> </span><span class="nc">Laptop</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l22" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l22">22</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">cpu</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l23" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l23">23</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ram</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l24" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l24">24</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l25" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l25">25</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">public</span><span class="o">:</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l26" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l26">26</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">36</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">Laptop</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">cpu</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ram</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l27" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l27">27</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (4&rightarrow;5) taken 36 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (4&rightarrow;12) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (5&rightarrow;6) taken 36 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (5&rightarrow;10) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (8&rightarrow;9) taken 36 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (8&rightarrow;16) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">108</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">Device</span><span class="p">(</span><span class="s">"laptop"</span><span class="p">,</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">),</span><span class="w"> </span><span class="n">cpu</span><span class="p">(</span><span class="n">cpu</span><span class="p">),</span><span class="w"> </span><span class="n">ram</span><span class="p">(</span><span class="n">ram</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l28" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l28">28</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l29" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l29">29</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">31</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">printDetails</span><span class="p">(</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l30" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l30">30</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">31</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"CPU: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">cpu</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">", RAM: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">ram</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" GB"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l31" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l31">31</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">31</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l32" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l32">32</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l33" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l33">33</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l34" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l34">34</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">class</span><span class="w"> </span><span class="nc">Tablet</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l35" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l35">35</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">screen</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l36" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l36">36</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">battery</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l37" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l37">37</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l38" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l38">38</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">public</span><span class="o">:</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l39" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l39">39</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">9</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">Tablet</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">screen</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">battery</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l40" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l40">40</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (4&rightarrow;5) taken 9 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (4&rightarrow;11) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (5&rightarrow;6) taken 9 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (5&rightarrow;9) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">27</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">Device</span><span class="p">(</span><span class="s">"tablet"</span><span class="p">,</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">),</span><span class="w"> </span><span class="n">screen</span><span class="p">(</span><span class="n">screen</span><span class="p">),</span><span class="w"> </span><span class="n">battery</span><span class="p">(</span><span class="n">battery</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l41" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l41">41</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l42" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l42">42</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">5</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">printDetails</span><span class="p">(</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l43" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l43">43</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">5</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"screen: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">screen</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" inches, battery: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" mAh"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l44" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l44">44</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">5</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l45" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l45">45</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l46" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l46">46</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l47" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l47">47</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">67</td>
+      <td class="src coveredLine"><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Device</span><span class="o">&gt;</span><span class="w"> </span><span class="n">readDevice</span><span class="p">(</span><span class="n">istringstream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l48" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l48">48</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">67</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l49" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l49">49</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l50" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l50">50</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">13/18</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (4&rightarrow;5) taken 67 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (4&rightarrow;86) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (5&rightarrow;6) taken 67 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (5&rightarrow;86) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (6&rightarrow;7) taken 67 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (6&rightarrow;86) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (7&rightarrow;8) taken 67 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (7&rightarrow;86) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (8&rightarrow;9) taken 67 times.</div>
+            <div class="notTakenBranch">&cross; Branch 9 (8&rightarrow;86) not taken.</div>
+            <div class="takenBranch">&check; Branch 10 (9&rightarrow;10) taken 65 times.</div>
+            <div class="takenBranch">&check; Branch 11 (9&rightarrow;13) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 12 (11&rightarrow;12) taken 64 times.</div>
+            <div class="takenBranch">&check; Branch 13 (11&rightarrow;13) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 14 (12&rightarrow;13) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 15 (12&rightarrow;14) taken 63 times.</div>
+            <div class="takenBranch">&check; Branch 16 (15&rightarrow;16) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 17 (15&rightarrow;17) taken 63 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">67</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">quoted</span><span class="p">(</span><span class="n">manufacturer</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l51" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l51">51</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">4</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l52" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l52">52</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l53" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l53">53</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (17&rightarrow;18) taken 63 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (17&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (18&rightarrow;19) taken 10 times.</div>
+            <div class="takenBranch">&check; Branch 3 (18&rightarrow;41) taken 53 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">63</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"smartphone"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l54" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l54">54</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">10</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">os</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l55" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l55">55</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">memory</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l56" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l56">56</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">12/16</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (20&rightarrow;21) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (20&rightarrow;87) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (21&rightarrow;22) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (21&rightarrow;87) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (22&rightarrow;23) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (22&rightarrow;87) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (23&rightarrow;24) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (23&rightarrow;87) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (24&rightarrow;25) taken 9 times.</div>
+            <div class="takenBranch">&check; Branch 9 (24&rightarrow;29) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 10 (26&rightarrow;27) taken 8 times.</div>
+            <div class="takenBranch">&check; Branch 11 (26&rightarrow;29) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 12 (27&rightarrow;28) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 13 (27&rightarrow;29) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 14 (30&rightarrow;31) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 15 (30&rightarrow;35) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">10</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">quoted</span><span class="p">(</span><span class="n">os</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">memory</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">os</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">memory</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l57" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l57">57</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (31&rightarrow;32) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (31&rightarrow;88) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">7</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Smartphone</span><span class="o">&gt;</span><span class="p">(</span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">os</span><span class="p">,</span><span class="w"> </span><span class="n">memory</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l58" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l58">58</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (37&rightarrow;38) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 1 (37&rightarrow;40) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 2 (41&rightarrow;42) taken 53 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (41&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (42&rightarrow;43) taken 39 times.</div>
+            <div class="takenBranch">&check; Branch 5 (42&rightarrow;65) taken 14 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">63</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"laptop"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l59" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l59">59</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">39</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">string</span><span class="w"> </span><span class="n">cpu</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l60" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l60">60</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">ram</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l61" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l61">61</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">12/16</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (44&rightarrow;45) taken 39 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (44&rightarrow;92) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (45&rightarrow;46) taken 39 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (45&rightarrow;92) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (46&rightarrow;47) taken 39 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (46&rightarrow;92) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (47&rightarrow;48) taken 39 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (47&rightarrow;92) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (48&rightarrow;49) taken 38 times.</div>
+            <div class="takenBranch">&check; Branch 9 (48&rightarrow;53) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 10 (50&rightarrow;51) taken 37 times.</div>
+            <div class="takenBranch">&check; Branch 11 (50&rightarrow;53) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 12 (51&rightarrow;52) taken 36 times.</div>
+            <div class="takenBranch">&check; Branch 13 (51&rightarrow;53) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 14 (54&rightarrow;55) taken 36 times.</div>
+            <div class="takenBranch">&check; Branch 15 (54&rightarrow;59) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">39</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">quoted</span><span class="p">(</span><span class="n">cpu</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">ram</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="o">!</span><span class="n">cpu</span><span class="p">.</span><span class="n">empty</span><span class="p">()</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">ram</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l62" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l62">62</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (55&rightarrow;56) taken 36 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (55&rightarrow;93) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">36</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Laptop</span><span class="o">&gt;</span><span class="p">(</span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">cpu</span><span class="p">,</span><span class="w"> </span><span class="n">ram</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l63" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l63">63</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (61&rightarrow;62) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 1 (61&rightarrow;64) taken 36 times.</div>
+            <div class="takenBranch">&check; Branch 2 (65&rightarrow;66) taken 14 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (65&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (66&rightarrow;67) taken 13 times.</div>
+            <div class="takenBranch">&check; Branch 5 (66&rightarrow;81) taken 1 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">53</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">type</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"tablet"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l64" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l64">64</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">screen</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l65" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l65">65</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">battery</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l66" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l66">66</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">11/14</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (67&rightarrow;68) taken 13 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (67&rightarrow;98) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (68&rightarrow;69) taken 13 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (68&rightarrow;98) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (69&rightarrow;70) taken 13 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (69&rightarrow;98) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (70&rightarrow;71) taken 12 times.</div>
+            <div class="takenBranch">&check; Branch 7 (70&rightarrow;74) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 8 (71&rightarrow;72) taken 10 times.</div>
+            <div class="takenBranch">&check; Branch 9 (71&rightarrow;74) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 10 (72&rightarrow;73) taken 9 times.</div>
+            <div class="takenBranch">&check; Branch 11 (72&rightarrow;74) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 12 (75&rightarrow;76) taken 9 times.</div>
+            <div class="takenBranch">&check; Branch 13 (75&rightarrow;80) taken 4 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">13</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">screen</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">screen</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">battery</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l67" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l67">67</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (76&rightarrow;77) taken 9 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (76&rightarrow;97) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">9</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">make_unique</span><span class="o">&lt;</span><span class="n">Tablet</span><span class="o">&gt;</span><span class="p">(</span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="n">year</span><span class="p">,</span><span class="w"> </span><span class="n">screen</span><span class="p">,</span><span class="w"> </span><span class="n">battery</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l68" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l68">68</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l69" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l69">69</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">11</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">nullptr</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l70" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l70">70</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">67</td>
+      <td class="src coveredLine"><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l71" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l71">71</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l72" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l72">72</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">21</td>
+      <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="n">removeDevices</span><span class="p">(</span><span class="n">istringstream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">Devices</span><span class="o">&amp;</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l73" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l73">73</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">21</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">field</span><span class="p">,</span><span class="w"> </span><span class="n">op</span><span class="p">,</span><span class="w"> </span><span class="n">value</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l74" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l74">74</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">21</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l75" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l75">75</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/8</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (5&rightarrow;6) taken 21 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (5&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (6&rightarrow;7) taken 21 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (6&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (7&rightarrow;8) taken 21 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (7&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (8&rightarrow;9) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 7 (8&rightarrow;10) taken 20 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">21</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">field</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">op</span><span class="p">))</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l76" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l76">76</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l77" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l77">77</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l78" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l78">78</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">14/18</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (10&rightarrow;11) taken 20 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (10&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (11&rightarrow;12) taken 11 times.</div>
+            <div class="takenBranch">&check; Branch 3 (11&rightarrow;19) taken 9 times.</div>
+            <div class="takenBranch">&check; Branch 4 (12&rightarrow;13) taken 11 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (12&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (13&rightarrow;14) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 7 (13&rightarrow;18) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 8 (14&rightarrow;15) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 9 (14&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 10 (15&rightarrow;16) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 11 (15&rightarrow;18) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 12 (16&rightarrow;17) taken 5 times.</div>
+            <div class="notTakenBranch">&cross; Branch 13 (16&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 14 (17&rightarrow;18) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 15 (17&rightarrow;19) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 16 (20&rightarrow;21) taken 10 times.</div>
+            <div class="takenBranch">&check; Branch 17 (20&rightarrow;25) taken 10 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">20</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"year"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"&lt;"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"&gt;"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"="</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l79" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l79">79</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">4/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (21&rightarrow;22) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (21&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (22&rightarrow;23) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (22&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (23&rightarrow;24) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 5 (23&rightarrow;45) taken 9 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">10</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">year</span><span class="p">))</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l80" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l80">80</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l81" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l81">81</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">11/14</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (25&rightarrow;26) taken 10 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (25&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (26&rightarrow;27) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 3 (26&rightarrow;29) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 4 (27&rightarrow;28) taken 5 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (27&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (28&rightarrow;29) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 7 (28&rightarrow;32) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 8 (29&rightarrow;30) taken 8 times.</div>
+            <div class="notTakenBranch">&cross; Branch 9 (29&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 10 (30&rightarrow;31) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 11 (30&rightarrow;32) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 12 (33&rightarrow;34) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 13 (33&rightarrow;44) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">10</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"manufacturer"</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"type"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"="</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l82" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l82">82</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">9/12</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (34&rightarrow;35) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (34&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (35&rightarrow;36) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (35&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (36&rightarrow;37) taken 7 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (36&rightarrow;99) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (37&rightarrow;38) taken 6 times.</div>
+            <div class="takenBranch">&check; Branch 7 (37&rightarrow;40) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 8 (39&rightarrow;40) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 9 (39&rightarrow;41) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 10 (42&rightarrow;43) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 11 (42&rightarrow;45) taken 5 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">7</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">quoted</span><span class="p">(</span><span class="n">value</span><span class="p">))</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">value</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l83" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l83">83</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l84" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l84">84</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l85" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l85">85</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l86" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l86">86</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l87" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l87">87</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">4/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (45&rightarrow;46) taken 14 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (45&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (46&rightarrow;47) taken 14 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (46&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (47&rightarrow;48) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 5 (47&rightarrow;49) taken 12 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">14</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">ws</span><span class="p">).</span><span class="n">eof</span><span class="p">())</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l88" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l88">88</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l89" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l89">89</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l90" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l90">90</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">12</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">removed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l91" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l91">91</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (89&rightarrow;50) taken 24 times.</div>
+            <div class="takenBranch">&check; Branch 1 (89&rightarrow;90) taken 12 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount coveredLine">36</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">devices</span><span class="p">.</span><span class="n">begin</span><span class="p">();</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">devices</span><span class="p">.</span><span class="n">end</span><span class="p">();)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l92" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l92">92</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">24</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="n">Device</span><span class="o">&amp;</span><span class="w"> </span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">**</span><span class="n">it</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l93" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l93">93</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (52&rightarrow;53) taken 24 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (52&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (56&rightarrow;57) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 3 (56&rightarrow;80) taken 2 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">29</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="kt">bool</span><span class="w"> </span><span class="n">match</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"type"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">getType</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">||</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l94" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l94">94</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (57&rightarrow;58) taken 22 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (57&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (58&rightarrow;59) taken 6 times.</div>
+            <div class="takenBranch">&check; Branch 3 (58&rightarrow;62) taken 16 times.</div>
+            <div class="takenBranch">&check; Branch 4 (61&rightarrow;62) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 5 (61&rightarrow;80) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">22</td>
+      <td class="src partialCoveredLine"><span class="w">                     </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"manufacturer"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">getManufacturer</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="o">||</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l95" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l95">95</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">8/10</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (62&rightarrow;63) taken 19 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (62&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (63&rightarrow;64) taken 13 times.</div>
+            <div class="takenBranch">&check; Branch 3 (63&rightarrow;68) taken 6 times.</div>
+            <div class="takenBranch">&check; Branch 4 (64&rightarrow;65) taken 13 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (64&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (65&rightarrow;66) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 7 (65&rightarrow;68) taken 8 times.</div>
+            <div class="takenBranch">&check; Branch 8 (67&rightarrow;68) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 9 (67&rightarrow;80) taken 2 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">19</td>
+      <td class="src partialCoveredLine"><span class="w">                     </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"year"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"&lt;"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">getYear</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="o">||</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l96" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l96">96</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">10/12</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (53&rightarrow;54) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 1 (53&rightarrow;57) taken 19 times.</div>
+            <div class="takenBranch">&check; Branch 2 (68&rightarrow;69) taken 17 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (68&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (69&rightarrow;70) taken 11 times.</div>
+            <div class="takenBranch">&check; Branch 5 (69&rightarrow;74) taken 6 times.</div>
+            <div class="takenBranch">&check; Branch 6 (70&rightarrow;71) taken 11 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (70&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (71&rightarrow;72) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 9 (71&rightarrow;74) taken 7 times.</div>
+            <div class="takenBranch">&check; Branch 10 (73&rightarrow;74) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 11 (73&rightarrow;80) taken 2 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">63</td>
+      <td class="src partialCoveredLine"><span class="w">                     </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"year"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"&gt;"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">getYear</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="o">||</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l97" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l97">97</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">8/10</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (74&rightarrow;75) taken 15 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (74&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (75&rightarrow;76) taken 9 times.</div>
+            <div class="takenBranch">&check; Branch 3 (75&rightarrow;81) taken 6 times.</div>
+            <div class="takenBranch">&check; Branch 4 (76&rightarrow;77) taken 9 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (76&rightarrow;101) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (77&rightarrow;78) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 7 (77&rightarrow;81) taken 5 times.</div>
+            <div class="takenBranch">&check; Branch 8 (79&rightarrow;80) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 9 (79&rightarrow;81) taken 1 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">15</td>
+      <td class="src partialCoveredLine"><span class="w">                     </span><span class="p">(</span><span class="n">field</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"year"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"="</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">device</span><span class="p">.</span><span class="n">getYear</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">year</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l98" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l98">98</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l99" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l99">99</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="c1">// После удаления итератор указывает на следующий элемент.</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l100" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l100">100</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (82&rightarrow;83) taken 12 times.</div>
+            <div class="takenBranch">&check; Branch 1 (82&rightarrow;86) taken 12 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount coveredLine">24</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">match</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l101" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l101">101</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (84&rightarrow;85) taken 12 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (84&rightarrow;100) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">12</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">devices</span><span class="p">.</span><span class="n">erase</span><span class="p">(</span><span class="n">it</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l102" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l102">102</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">12</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="o">++</span><span class="n">removed</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l103" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l103">103</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l104" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l104">104</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">12</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="o">++</span><span class="n">it</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l105" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l105">105</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l106" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l106">106</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l107" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l107">107</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (90&rightarrow;91) taken 12 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (90&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (91&rightarrow;92) taken 12 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (91&rightarrow;102) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (92&rightarrow;93) taken 12 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (92&rightarrow;102) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">12</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Removed: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">removed</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l108" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l108">108</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">12</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l109" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l109">109</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">21</td>
+      <td class="src coveredLine"><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l110" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l110">110</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l111" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l111">111</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">125</td>
+      <td class="src coveredLine"><span class="kt">bool</span><span class="w"> </span><span class="n">execute</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">Devices</span><span class="o">&amp;</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l112" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l112">112</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (2&rightarrow;3) taken 125 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (2&rightarrow;72) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">125</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">istringstream</span><span class="w"> </span><span class="nf">in</span><span class="p">(</span><span class="n">line</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l113" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l113">113</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">125</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">command</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l114" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l114">114</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">9/12</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (4&rightarrow;5) taken 125 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (4&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (5&rightarrow;6) taken 125 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (5&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (6&rightarrow;7) taken 124 times.</div>
+            <div class="takenBranch">&check; Branch 5 (6&rightarrow;9) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 6 (7&rightarrow;8) taken 124 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (7&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (8&rightarrow;9) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 9 (8&rightarrow;10) taken 122 times.</div>
+            <div class="takenBranch">&check; Branch 10 (11&rightarrow;12) taken 3 times.</div>
+            <div class="takenBranch">&check; Branch 11 (11&rightarrow;13) taken 122 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">125</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">command</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">command</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="sc">'#'</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l115" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l115">115</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l116" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l116">116</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l117" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l117">117</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (13&rightarrow;14) taken 122 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (13&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (14&rightarrow;15) taken 64 times.</div>
+            <div class="takenBranch">&check; Branch 3 (14&rightarrow;33) taken 58 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">122</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"ADD"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l118" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l118">118</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (15&rightarrow;16) taken 64 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (15&rightarrow;66) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">64</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">device</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">readDevice</span><span class="p">(</span><span class="n">in</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l119" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l119">119</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">8/10</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (17&rightarrow;18) taken 49 times.</div>
+            <div class="takenBranch">&check; Branch 1 (17&rightarrow;21) taken 15 times.</div>
+            <div class="takenBranch">&check; Branch 2 (18&rightarrow;19) taken 49 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (18&rightarrow;64) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (19&rightarrow;20) taken 49 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (19&rightarrow;64) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (20&rightarrow;21) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 7 (20&rightarrow;22) taken 48 times.</div>
+            <div class="takenBranch">&check; Branch 8 (23&rightarrow;24) taken 16 times.</div>
+            <div class="takenBranch">&check; Branch 9 (23&rightarrow;25) taken 48 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">64</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">device</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">ws</span><span class="p">).</span><span class="n">eof</span><span class="p">())</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l120" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l120">120</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">16</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l121" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l121">121</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (26&rightarrow;27) taken 48 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (26&rightarrow;64) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">48</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="n">devices</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">device</span><span class="p">));</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l122" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l122">122</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (29&rightarrow;30) taken 48 times.</div>
+            <div class="takenBranch">&check; Branch 1 (29&rightarrow;32) taken 16 times.</div>
+            <div class="takenBranch">&check; Branch 2 (33&rightarrow;34) taken 58 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (33&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (34&rightarrow;35) taken 20 times.</div>
+            <div class="takenBranch">&check; Branch 5 (34&rightarrow;37) taken 38 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">122</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"REM"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l123" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l123">123</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (35&rightarrow;36) taken 20 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (35&rightarrow;68) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">20</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">removeDevices</span><span class="p">(</span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">out</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l124" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l124">124</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">9/12</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (37&rightarrow;38) taken 38 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (37&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (38&rightarrow;39) taken 37 times.</div>
+            <div class="takenBranch">&check; Branch 3 (38&rightarrow;43) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 4 (39&rightarrow;40) taken 37 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (39&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (40&rightarrow;41) taken 37 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (40&rightarrow;68) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (41&rightarrow;42) taken 36 times.</div>
+            <div class="takenBranch">&check; Branch 9 (41&rightarrow;43) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 10 (44&rightarrow;45) taken 36 times.</div>
+            <div class="takenBranch">&check; Branch 11 (44&rightarrow;58) taken 2 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">38</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"PRINT"</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">in</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">ws</span><span class="p">).</span><span class="n">eof</span><span class="p">())</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l125" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l125">125</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (45&rightarrow;46) taken 36 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (45&rightarrow;68) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">36</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"--- Devices ---</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l126" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l126">126</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (47&rightarrow;48) taken 4 times.</div>
+            <div class="takenBranch">&check; Branch 1 (47&rightarrow;49) taken 32 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount coveredLine">36</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">devices</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l127" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l127">127</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (48&rightarrow;49) taken 4 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (48&rightarrow;68) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">4</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Storage is empty</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l128" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l128">128</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (56&rightarrow;51) taken 39 times.</div>
+            <div class="takenBranch">&check; Branch 1 (56&rightarrow;57) taken 36 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount coveredLine">75</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">device</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">devices</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l129" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l129">129</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (53&rightarrow;54) taken 39 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (53&rightarrow;67) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">39</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="n">device</span><span class="o">-&gt;</span><span class="n">print</span><span class="p">(</span><span class="n">out</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l130" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l130">130</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l131" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l131">131</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l132" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l132">132</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l133" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l133">133</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">84</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l134" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l134">134</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">125</td>
+      <td class="src coveredLine"><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.cpp.51631b980a21238ec38a267b52e39560.html|l135" href="#commands.cpp.51631b980a21238ec38a267b52e39560.html|l135">135</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+  </table>
+</div>  <hr class="js-enabled-hidden"/>
+</main>
+<main id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html" class="js-enabled-hidden">
+  <div id="summary-commands.h.d5f6d7294673d52002b5b3fb6f15db97.html" class="summary js-enabled-hidden">
+<div>
+  <table class="legend">
+    <tr>
+      <th scope="row">Directory:</th>
+      <td>./</td>
+    </tr>
+    <tr>
+      <th scope="row">File:</th>
+      <td>commands.h</td>
+    </tr>
+    <tr>
+      <th scope="row">Date:</th>
+      <td>2026-12-17 08:07:45</td>
+    </tr>
+  </table>
+</div>
+<div>
+  <table class="coverage">
+    <tr>
+      <th></th>
+      <th scope="col">Exec</th>
+      <th scope="col">Total</th>
+      <th scope="col">Coverage</th>
+    </tr>
+    <tr>
+      <th scope="row">Lines:</th>
+      <td>11</td>
+      <td>11</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Functions:</th>
+      <td>6</td>
+      <td>7</td>
+      <td class="coverage-medium">85.7%</td>
+    </tr>
+    <tr>
+      <th scope="row">Branches:</th>
+      <td>1</td>
+      <td>2</td>
+      <td class="coverage-low">50.0%</td>
+    </tr>
+  </table>
+</div>  </div>
+  <nav>
+<details>
+  <summary>List of functions</summary>
+  <table class="listOfFunctions">
+    <tr>
+      <th>Function (Line)</th>
+      <th>Call count</th>
+      <th>Line coverage</th>
+      <th>Branch coverage</th>
+      <th>Condition coverage</th>
+      <th>Block coverage</th>
+    </tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l15">Device::Device(std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, std::__cxx11::basic_string&lt;char, std::char_traits&lt;char&gt;, std::allocator&lt;char&gt; &gt; const&amp;, int) (line 15)</a></td><td>called 52 times</td><td>100.0%</td><td>50.0%</td><td>-%</td><td>80.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l21">Device::getManufacturer[abi:cxx11]() const (line 21)</a></td><td>called 8 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l20">Device::getType[abi:cxx11]() const (line 20)</a></td><td>called 7 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l22">Device::getYear() const (line 22)</a></td><td>called 17 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l26">Device::print(std::ostream&amp;) const (line 26)</a></td><td>called 42 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l18">Device::~Device() (line 18)</a></td><td>not called</td><td>100.0%</td><td>-%</td><td>-%</td><td>0.0%</td></tr>
+    <tr><td><a href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l18">Device::~Device() (line 18)</a></td><td>called 52 times</td><td>100.0%</td><td>-%</td><td>-%</td><td>100.0%</td></tr>
+  </table>
+</details>
+  </nav>
+<div class="file-source">
+  <table>
+    <tr>
+      <th align="right">Line</th>
+      <th align="right">Branch</th>
+      <th align="right">Exec</th>
+      <th align="left" style="width: 100%;">Source</th>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l1" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l1">1</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#pragma once</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l2" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l2">2</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l3" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l3">3</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;memory&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l4" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l4">4</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;ostream&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l5" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l5">5</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sstream&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l6" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l6">6</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l7" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l7">7</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l8" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l8">8</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l9" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l9">9</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">class</span><span class="w"> </span><span class="n">Device</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l10" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l10">10</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">type</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l11" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l11">11</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l12" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l12">12</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l13" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l13">13</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l14" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l14">14</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">public</span><span class="o">:</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l15" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l15">15</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">52</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">Device</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">type</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">year</span><span class="p">)</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l16" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l16">16</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (3&rightarrow;4) taken 52 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (3&rightarrow;5) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">52</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="o">:</span><span class="w"> </span><span class="n">type</span><span class="p">(</span><span class="n">type</span><span class="p">),</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">(</span><span class="n">manufacturer</span><span class="p">),</span><span class="w"> </span><span class="n">year</span><span class="p">(</span><span class="n">year</span><span class="p">)</span><span class="w"> </span><span class="p">{}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l17" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l17">17</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l18" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l18">18</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">52</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">Device</span><span class="p">()</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l19" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l19">19</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l20" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l20">20</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">7</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">getType</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">type</span><span class="p">;</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l21" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l21">21</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">8</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="nf">getManufacturer</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">manufacturer</span><span class="p">;</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l22" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l22">22</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">17</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">getYear</span><span class="p">()</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">year</span><span class="p">;</span><span class="w"> </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l23" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l23">23</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l24" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l24">24</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="n">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">printDetails</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l25" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l25">25</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l26" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l26">26</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">42</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">print</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l27" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l27">27</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">42</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" | "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">manufacturer</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" | "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">year</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" | "</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l28" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l28">28</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">42</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">printDetails</span><span class="p">(</span><span class="n">out</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l29" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l29">29</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">42</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="n">out</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l30" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l30">30</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">42</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l31" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l31">31</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="p">};</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l32" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l32">32</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l33" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l33">33</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">using</span><span class="w"> </span><span class="n">Devices</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Device</span><span class="o">&gt;&gt;</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l34" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l34">34</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l35" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l35">35</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="n">std</span><span class="o">::</span><span class="n">unique_ptr</span><span class="o">&lt;</span><span class="n">Device</span><span class="o">&gt;</span><span class="w"> </span><span class="n">readDevice</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istringstream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l36" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l36">36</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="kt">bool</span><span class="w"> </span><span class="nf">removeDevices</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">istringstream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">in</span><span class="p">,</span><span class="w"> </span><span class="n">Devices</span><span class="o">&amp;</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l37" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l37">37</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="kt">bool</span><span class="w"> </span><span class="nf">execute</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&amp;</span><span class="w"> </span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">Devices</span><span class="o">&amp;</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">ostream</span><span class="o">&amp;</span><span class="w"> </span><span class="n">out</span><span class="p">);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l38" href="#commands.h.d5f6d7294673d52002b5b3fb6f15db97.html|l38">38</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+  </table>
+</div>  <hr class="js-enabled-hidden"/>
+</main>
+<main id="main.cpp.118fcbaaba162ba17933c7893247df3a.html" class="js-enabled-hidden">
+  <div id="summary-main.cpp.118fcbaaba162ba17933c7893247df3a.html" class="summary js-enabled-hidden">
+<div>
+  <table class="legend">
+    <tr>
+      <th scope="row">Directory:</th>
+      <td>./</td>
+    </tr>
+    <tr>
+      <th scope="row">File:</th>
+      <td>main.cpp</td>
+    </tr>
+    <tr>
+      <th scope="row">Date:</th>
+      <td>2026-12-17 08:07:45</td>
+    </tr>
+  </table>
+</div>
+<div>
+  <table class="coverage">
+    <tr>
+      <th></th>
+      <th scope="col">Exec</th>
+      <th scope="col">Total</th>
+      <th scope="col">Coverage</th>
+    </tr>
+    <tr>
+      <th scope="row">Lines:</th>
+      <td>19</td>
+      <td>19</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Functions:</th>
+      <td>1</td>
+      <td>1</td>
+      <td class="coverage-high">100.0%</td>
+    </tr>
+    <tr>
+      <th scope="row">Branches:</th>
+      <td>26</td>
+      <td>42</td>
+      <td class="coverage-low">61.9%</td>
+    </tr>
+  </table>
+</div>  </div>
+  <nav>
+<details>
+  <summary>List of functions</summary>
+  <table class="listOfFunctions">
+    <tr>
+      <th>Function (Line)</th>
+      <th>Call count</th>
+      <th>Line coverage</th>
+      <th>Branch coverage</th>
+      <th>Condition coverage</th>
+      <th>Block coverage</th>
+    </tr>
+    <tr><td><a href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l8">main (line 8)</a></td><td>called 5 times</td><td>100.0%</td><td>61.9%</td><td>-%</td><td>85.4%</td></tr>
+  </table>
+</details>
+  </nav>
+<div class="file-source">
+  <table>
+    <tr>
+      <th align="right">Line</th>
+      <th align="right">Branch</th>
+      <th align="right">Exec</th>
+      <th align="left" style="width: 100%;">Source</th>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l1" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l1">1</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">"commands.h"</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l2" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l2">2</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l3" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l3">3</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fstream&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l4" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l4">4</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l5" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l5">5</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l6" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l6">6</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l7" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l7">7</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l8" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l8">8</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">5</td>
+      <td class="src coveredLine"><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">argv</span><span class="p">[])</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l9" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l9">9</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">2/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (2&rightarrow;3) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 1 (2&rightarrow;5) taken 4 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount coveredLine">5</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l10" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l10">10</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (3&rightarrow;4) taken 1 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (3&rightarrow;42) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">1</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Укажите путь к файлу команд.</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l11" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l11">11</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l12" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l12">12</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l13" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l13">13</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">1/2</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (5&rightarrow;6) taken 4 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (5&rightarrow;42) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">4</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="n">ifstream</span><span class="w"> </span><span class="n">file</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l14" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l14">14</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (6&rightarrow;7) taken 4 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (6&rightarrow;40) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (7&rightarrow;8) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 3 (7&rightarrow;12) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">4</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">file</span><span class="p">)</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l15" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l15">15</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (8&rightarrow;9) taken 1 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (8&rightarrow;40) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (9&rightarrow;10) taken 1 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (9&rightarrow;40) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (10&rightarrow;11) taken 1 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (10&rightarrow;40) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">1</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Не удалось открыть файл: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l16" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l16">16</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">1</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l17" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l17">17</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l18" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l18">18</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l19" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l19">19</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">Devices</span><span class="w"> </span><span class="n">devices</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l20" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l20">20</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="n">string</span><span class="w"> </span><span class="n">line</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l21" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l21">21</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l22" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l22">22</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">3</td>
+      <td class="src coveredLine"><span class="w">    </span><span class="kt">bool</span><span class="w"> </span><span class="n">hasErrors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">false</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l23" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l23">23</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">4/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (22&rightarrow;23) taken 27 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (22&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (23&rightarrow;24) taken 27 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (23&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (24&rightarrow;15) taken 24 times.</div>
+            <div class="takenBranch">&check; Branch 5 (24&rightarrow;25) taken 3 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">27</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">getline</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="n">line</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l24" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l24">24</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">24</td>
+      <td class="src coveredLine"><span class="w">        </span><span class="o">++</span><span class="n">number</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l25" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l25">25</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">3/4</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (15&rightarrow;16) taken 24 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (15&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (16&rightarrow;17) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 3 (16&rightarrow;22) taken 22 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">24</td>
+      <td class="src partialCoveredLine"><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">execute</span><span class="p">(</span><span class="n">line</span><span class="p">,</span><span class="w"> </span><span class="n">devices</span><span class="p">,</span><span class="w"> </span><span class="n">cout</span><span class="p">))</span><span class="w"> </span><span class="p">{</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l26" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l26">26</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">2</td>
+      <td class="src coveredLine"><span class="w">            </span><span class="n">hasErrors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l27" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l27">27</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">5/10</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (17&rightarrow;18) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 1 (17&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 2 (18&rightarrow;19) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (18&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 4 (19&rightarrow;20) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 5 (19&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 6 (20&rightarrow;21) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 7 (20&rightarrow;36) not taken.</div>
+            <div class="takenBranch">&check; Branch 8 (21&rightarrow;22) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 9 (21&rightarrow;36) not taken.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">2</td>
+      <td class="src partialCoveredLine"><span class="w">            </span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Ошибка в строке "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">number</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">": "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l28" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l28">28</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">        </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l29" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l29">29</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "><span class="w">    </span><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l30" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l30">30</a></td>
+      <td class="linebranch">
+        <details class="linebranchDetails">
+          <summary class="linebranchSummary">4/6</summary>
+          <div class="linebranchContents">
+            <div class="takenBranch">&check; Branch 0 (25&rightarrow;26) taken 2 times.</div>
+            <div class="takenBranch">&check; Branch 1 (25&rightarrow;28) taken 1 times.</div>
+            <div class="takenBranch">&check; Branch 2 (26&rightarrow;27) taken 2 times.</div>
+            <div class="notTakenBranch">&cross; Branch 3 (26&rightarrow;36) not taken.</div>
+            <div class="notTakenBranch">&cross; Branch 4 (27&rightarrow;28) not taken.</div>
+            <div class="takenBranch">&check; Branch 5 (27&rightarrow;29) taken 2 times.</div>
+          </div>
+        </details>
+      </td>
+      <td class="linecount partialCoveredLine">3</td>
+      <td class="src partialCoveredLine"><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">hasErrors</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">file</span><span class="p">.</span><span class="n">bad</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l31" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l31">31</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount coveredLine">4</td>
+      <td class="src coveredLine"><span class="p">}</span></td>
+    </tr>
+    <tr class="source-line">
+      <td class="lineno"><a id="main.cpp.118fcbaaba162ba17933c7893247df3a.html|l32" href="#main.cpp.118fcbaaba162ba17933c7893247df3a.html|l32">32</a></td>
+      <td class="linebranch">
+      </td>
+      <td class="linecount "></td>
+      <td class="src "></td>
+    </tr>
+  </table>
+</div></main>
+
+
+      <hr/>
+    </main>
+    <footer>
+      Generated by: <a href="http://gcovr.com/en/8.3">GCOVR (Version 8.3)</a>
+    </footer>
+  </body>
+</html>

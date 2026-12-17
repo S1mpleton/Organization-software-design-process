@@ -2,14 +2,32 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Практическая 3 — сравнить три версии",
+            "label": "ПР 4 — собрать тесты",
+            "type": "process",
+            "command": "g++",
+            "args": ["-std=c++17", "commands.cpp", "unit_tests/tests.cpp", "-o", "unit_tests_run"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "ПР 4 — запустить тесты",
+            "dependsOn": "ПР 4 — собрать тесты",
+            "type": "process",
+            "command": "${workspaceFolder}/unit_tests_run",
+            "windows": { "command": "${workspaceFolder}/unit_tests_run.exe" },
+            "args": ["--no-colors=true"],
+            "options": { "cwd": "${workspaceFolder}" },
+            "problemMatcher": [],
+            "group": { "kind": "test", "isDefault": true }
+        },
+        {
+            "label": "ПР 4 — измерить покрытие",
             "type": "process",
             "command": "python3",
             "windows": { "command": "py" },
-            "args": ["-X", "utf8", "analyze.py"],
+            "args": ["-X", "utf8", "coverage_report.py"],
             "options": { "cwd": "${workspaceFolder}" },
-            "problemMatcher": [],
-            "presentation": { "reveal": "always", "clear": true }
+            "problemMatcher": []
         }
     ]
 }

@@ -1,0 +1,9 @@
+--- Devices ---
+Storage is empty
+Removed: 1
+--- Devices ---
+smartphone | Xiaomi | 2024 | OS: Android, memory: 12 GB
+laptop | Asus | 2019 | CPU: Core_i5, RAM: 8 GB
+Removed: 1
+--- Devices ---
+laptop | Asus | 2019 | CPU: Core_i5, RAM: 8 GB

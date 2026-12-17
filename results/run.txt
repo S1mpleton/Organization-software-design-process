@@ -1,0 +1,29 @@
+Linux, GCC 14.2.0, gcov 14.2.0, gcovr 8.3
+python3 -X utf8 coverage_report.py
+
+[doctest] doctest version is "2.5.3"
+[doctest] run with "--help" for options
+===============================================================================
+[doctest] test cases:  20 |  20 passed | 0 failed | 0 skipped
+[doctest] assertions: 184 | 184 passed | 0 failed |
+[doctest] Status: SUCCESS!
+
+--- unit ---
+(INFO) Reading coverage data...
+(INFO) Writing coverage report...
+lines: 83.0% (93 out of 112)
+functions: 88.2% (15 out of 17)
+branches: 63.5% (207 out of 326)
+OK: ['tests/1.txt']
+OK: ['tests/2.txt']
+OK: ['tests/3.txt']
+OK: без аргумента
+OK: ['tmp12yisjib/missing.txt']
+
+--- combined ---
+(INFO) Reading coverage data...
+(INFO) Writing coverage report...
+lines: 100.0% (112 out of 112)
+functions: 94.1% (16 out of 17)
+branches: 71.5% (233 out of 326)
+Готово: coverage/unit.html и coverage/combined.html
