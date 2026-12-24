@@ -2,7 +2,43 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "Практическая 3 — сравнить три версии",
+            "label": "ПР 4 — собрать тесты",
+            "type": "process",
+            "command": "g++",
+            "args": [
+                "-std=c++17",
+                "commands.cpp",
+                "unit_tests/tests.cpp",
+                "-o",
+                "unit_tests_run"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": "$gcc"
+        },
+        {
+            "label": "ПР 4 — запустить тесты",
+            "dependsOn": "ПР 4 — собрать тесты",
+            "type": "process",
+            "command": "${workspaceFolder}/unit_tests_run",
+            "windows": {
+                "command": "${workspaceFolder}/unit_tests_run.exe"
+            },
+            "args": [
+                "--no-colors=true"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "ПР 4 — измерить покрытие",
             "type": "process",
             "command": "python3",
             "windows": {
@@ -11,19 +47,15 @@
             "args": [
                 "-X",
                 "utf8",
-                "analyze.py"
+                "coverage_report.py"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
             },
-            "problemMatcher": [],
-            "presentation": {
-                "reveal": "always",
-                "clear": true
-            }
+            "problemMatcher": []
         },
         {
-            "label": "ПР 3 — собрать программу",
+            "label": "ПР 4 — собрать программу",
             "type": "process",
             "command": "g++",
             "args": [
@@ -32,8 +64,9 @@
                 "-Wextra",
                 "-pedantic",
                 "main.cpp",
+                "commands.cpp",
                 "-o",
-                "practice3"
+                "practice4"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -45,12 +78,12 @@
             }
         },
         {
-            "label": "ПР 3 — выполнить файл команд",
-            "dependsOn": "ПР 3 — собрать программу",
+            "label": "ПР 4 — выполнить файл команд",
+            "dependsOn": "ПР 4 — собрать программу",
             "type": "process",
-            "command": "${workspaceFolder}/practice3",
+            "command": "${workspaceFolder}/practice4",
             "windows": {
-                "command": "${workspaceFolder}/practice3.exe"
+                "command": "${workspaceFolder}/practice4.exe"
             },
             "args": [
                 "tests/${input:example}"

@@ -1,0 +1,51 @@
+{
+    "root": "..",
+    "gcovr/summary_format_version": "0.6",
+    "files": [
+        {
+            "filename": "commands.cpp",
+            "line_total": 110,
+            "line_covered": 110,
+            "line_percent": 100.0,
+            "function_total": 14,
+            "function_covered": 14,
+            "function_percent": 100.0,
+            "branch_total": 314,
+            "branch_covered": 234,
+            "branch_percent": 74.5
+        },
+        {
+            "filename": "commands.h",
+            "line_total": 6,
+            "line_covered": 6,
+            "line_percent": 100.0,
+            "function_total": 6,
+            "function_covered": 5,
+            "function_percent": 83.3,
+            "branch_total": 0,
+            "branch_covered": 0,
+            "branch_percent": null
+        },
+        {
+            "filename": "main.cpp",
+            "line_total": 21,
+            "line_covered": 21,
+            "line_percent": 100.0,
+            "function_total": 1,
+            "function_covered": 1,
+            "function_percent": 100.0,
+            "branch_total": 52,
+            "branch_covered": 34,
+            "branch_percent": 65.4
+        }
+    ],
+    "line_total": 137,
+    "line_covered": 137,
+    "line_percent": 100.0,
+    "function_total": 21,
+    "function_covered": 20,
+    "function_percent": 95.2,
+    "branch_total": 366,
+    "branch_covered": 268,
+    "branch_percent": 73.2
+}
