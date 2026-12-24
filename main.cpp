@@ -13,7 +13,7 @@
 
 using namespace std;
 
-enum class Habitat { River, Sea, Lake };
+enum class Habitat { River, Sea, Lake, Desert };
 
 struct Fish { Habitat habitat; };
 struct Bird { double speed; };
@@ -41,6 +41,8 @@ optional<Animal> readAnimal(istringstream& in) {
             return Animal{name, Fish{Habitat::Sea}};
         if (place == "озеро")
             return Animal{name, Fish{Habitat::Lake}};
+        if (place == "пустыня")
+            return Animal{name, Fish{Habitat::Desert}};
     } else if (type == "птица") {
         double speed;
         if (in >> speed && speed > 0)
@@ -87,6 +89,7 @@ string describe(const Animal& animal) {
             case Habitat::River: out << "река"; break;
             case Habitat::Sea:   out << "море"; break;
             case Habitat::Lake:  out << "озеро"; break;
+            case Habitat::Desert:  out << "пустыня"; break;
         }
     } else if (const auto* bird = get_if<Bird>(&animal.details)) {
         out << "Птица: " << animal.name << ", скорость: " << bird->speed << " км/ч";
