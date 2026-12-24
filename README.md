@@ -1,6 +1,6 @@
 # Практическая работа №4 · Вариант 9. Животные
 
-[Отчёт DOCX](pr-4_var-9.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол запуска](results/run.txt) · [Исходная программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/blob/9f0123cdc46f9292149becf5c60693735343048c/main.cpp)
+**[Команды для защиты в PowerShell](docs/README.md)** · [Отчёт DOCX](pr-4_var-9.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол запуска](results/run.txt) · [Исходная программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/blob/9f0123cdc46f9292149becf5c60693735343048c/main.cpp)
 
 ## Как запустить тесты в VS Code
 
