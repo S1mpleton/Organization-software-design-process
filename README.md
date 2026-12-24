@@ -1,6 +1,6 @@
 # Практическая работа №4 · Вариант 19. Электронные устройства
 
-[Отчёт DOCX](pr-4_var-19.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол запуска](results/run.txt) · [Исходная программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/blob/4d5b830aea61e5d28cbed71738348226adfac7ca/main.cpp)
+**[Команды для защиты в PowerShell](docs/README.md)** · [Отчёт DOCX](pr-4_var-19.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол запуска](results/run.txt) · [Исходная программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/blob/4d5b830aea61e5d28cbed71738348226adfac7ca/main.cpp)
 
 ## Как запустить тесты в VS Code
 
