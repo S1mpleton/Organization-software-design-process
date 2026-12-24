@@ -1,6 +1,6 @@
 # Практическая работа №4 · Вариант 20. Музыкальные инструменты
 
-[Отчёт DOCX](pr-4_var-20.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол измерения](results/run.txt) · [Программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/tree/pr-3_var-20)
+**[Команды для защиты в PowerShell](docs/README.md)** · [Отчёт DOCX](pr-4_var-20.docx) · [Модульные тесты](unit_tests/tests.cpp) · [Протокол измерения](results/run.txt) · [Программа из работы №3](https://github.com/S1mpleton/Organization-software-design-process/tree/pr-3_var-20)
 
 ## Запуск в VS Code
 
