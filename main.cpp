@@ -1,13 +1,15 @@
+#include <algorithm>
 #include <cctype>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <iterator>
-#include <memory>
+#include <functional>
 #include <optional>
 #include <sstream>
 #include <string>
 #include <utility>
+#include <variant>
 #include <vector>
 
 #ifdef _WIN32
@@ -27,61 +29,26 @@ optional<Key> parseKey(const string& name) {
     return nullopt;
 }
 
+struct Guitar { string stringType; int strings; };
+struct Piano { int keys; string pianoType; };
+struct Saxophone { string material; string saxType; };
+
 struct Instrument {
-    string type;
     Key key;
     int year;
-
-    Instrument(string type, Key key, int year)
-        : type(type), key(key), year(year) {}
-    virtual ~Instrument() = default;
-
-    virtual void printDetails() const = 0;
-
-    void print() const {
-        cout << type << " | " << keyNames[static_cast<int>(key)] << " | " << year << " | ";
-        printDetails();
-        cout << '\n';
-    }
+    variant<Guitar, Piano, Saxophone> details;
 };
 
-struct Guitar : Instrument {
-    string stringType;
-    int strings;
+using Instruments = vector<Instrument>;
+using Condition = function<bool(const Instrument&)>;
 
-    Guitar(Key key, int year, string stringType, int strings)
-        : Instrument("гитара", key, year), stringType(stringType), strings(strings) {}
-
-    void printDetails() const override {
-        cout << "струны: " << stringType << ", количество: " << strings;
-    }
-};
-
-struct Piano : Instrument {
-    int keys;
-    string pianoType;
-
-    Piano(Key key, int year, int keys, string pianoType)
-        : Instrument("фортепиано", key, year), keys(keys), pianoType(pianoType) {}
-
-    void printDetails() const override {
-        cout << "клавиш: " << keys << ", тип: " << pianoType;
-    }
-};
-
-struct Saxophone : Instrument {
-    string material;
-    string saxType;
-
-    Saxophone(Key key, int year, string material, string saxType)
-        : Instrument("саксофон", key, year), material(material), saxType(saxType) {}
-
-    void printDetails() const override {
-        cout << "материал: " << material << ", тип: " << saxType;
-    }
-};
-
-using Instruments = vector<unique_ptr<Instrument>>;
+string typeOf(const Instrument& item) {
+    if (holds_alternative<Guitar>(item.details))
+        return "гитара";
+    if (holds_alternative<Piano>(item.details))
+        return "фортепиано";
+    return "саксофон";
+}
 
 // Поля разделяются пробелами. Например, «2020нейлон» не является годом.
 bool endOfField(istringstream& in) {
@@ -97,101 +64,123 @@ bool readText(istringstream& in, string& value) {
     return (in >> quoted(value)) && !value.empty() && endOfField(in);
 }
 
-unique_ptr<Instrument> readInstrument(istringstream& in) {
+optional<Instrument> readInstrument(istringstream& in) {
     string type, keyName;
     int year;
     if (!(in >> type >> keyName) || !readPositive(in, year))
-        return nullptr;
+        return nullopt;
     auto key = parseKey(keyName);
     if (!key)
-        return nullptr;
+        return nullopt;
 
     if (type == "гитара") {
         string stringType;
         int strings;
         if (readText(in, stringType) && readPositive(in, strings))
-            return make_unique<Guitar>(*key, year, stringType, strings);
+            return Instrument{*key, year, Guitar{stringType, strings}};
     } else if (type == "фортепиано") {
         int keys;
         string pianoType;
         if (readPositive(in, keys) && readText(in, pianoType))
-            return make_unique<Piano>(*key, year, keys, pianoType);
+            return Instrument{*key, year, Piano{keys, pianoType}};
     } else if (type == "саксофон") {
         string material, saxType;
         if (readText(in, material) && readText(in, saxType))
-            return make_unique<Saxophone>(*key, year, material, saxType);
+            return Instrument{*key, year, Saxophone{material, saxType}};
     }
-    return nullptr;
+    return nullopt;
 }
 
-bool removeInstruments(istringstream& in, Instruments& instruments) {
-    string field, op, type;
-    int year = 0;
-    optional<Key> key;
+// Каждое корректное условие задаёт функцию проверки одной записи.
+Condition readCondition(istringstream& in) {
+    string field, op;
     if (!(in >> field >> op))
-        return false;
+        return {};
 
-    if (field == "год" && (op == "<" || op == ">" || op == "=")) {
+    if (field == "год") {
+        int year;
         if (!readPositive(in, year))
-            return false;
-    } else if (field == "тональность" && op == "=") {
-        string name;
-        in >> name;
-        key = parseKey(name);
-        if (!key)
-            return false;
-    } else if (field == "тип" && op == "=") {
-        in >> type;
-        if (type != "гитара" && type != "фортепиано" && type != "саксофон")
-            return false;
-    } else {
-        return false;
-    }
-
-    // До изменения списка проверяем, что условие прочитано полностью.
-    if (!(in >> ws).eof())
-        return false;
-
-    int removed = 0;
-    for (auto it = instruments.begin(); it != instruments.end();) {
-        const Instrument& item = **it;
-        bool match = (field == "тип" && item.type == type) ||
-                     (field == "тональность" && item.key == *key) ||
-                     (field == "год" && op == "<" && item.year < year) ||
-                     (field == "год" && op == ">" && item.year > year) ||
-                     (field == "год" && op == "=" && item.year == year);
-        if (match) {
-            it = instruments.erase(it);
-            ++removed;
-        } else {
-            ++it;
+            return {};
+        if (op == "<")
+            return [year](const Instrument& item) { return item.year < year; };
+        if (op == ">")
+            return [year](const Instrument& item) { return item.year > year; };
+        if (op == "=")
+            return [year](const Instrument& item) { return item.year == year; };
+    } else if (op == "=") {
+        string value;
+        in >> value;
+        if (field == "тональность") {
+            auto key = parseKey(value);
+            if (key)
+                return [key](const Instrument& item) { return item.key == *key; };
         }
+        if (field == "тип" && (value == "гитара" || value == "фортепиано" || value == "саксофон"))
+            return [value](const Instrument& item) { return typeOf(item) == value; };
     }
-    cout << "Удалено: " << removed << '\n';
-    return true;
+    return {};
 }
 
-bool execute(const string& line, Instruments& instruments) {
+Instruments removeMatching(const Instruments& items, const Condition& matches) {
+    Instruments result;
+    remove_copy_if(items.begin(), items.end(), back_inserter(result), matches);
+    return result;
+}
+
+string describe(const Instrument& item) {
+    ostringstream out;
+    out << typeOf(item) << " | " << keyNames[static_cast<int>(item.key)] << " | " << item.year << " | ";
+    if (const auto* guitar = get_if<Guitar>(&item.details)) {
+        out << "струны: " << guitar->stringType << ", количество: " << guitar->strings;
+    } else if (const auto* piano = get_if<Piano>(&item.details)) {
+        out << "клавиш: " << piano->keys << ", тип: " << piano->pianoType;
+    } else {
+        const auto& sax = get<Saxophone>(item.details);
+        out << "материал: " << sax.material << ", тип: " << sax.saxType;
+    }
+    return out.str();
+}
+
+string formatList(const Instruments& items) {
+    ostringstream out;
+    out << "Инструментов: " << items.size() << '\n';
+    transform(items.begin(), items.end(), ostream_iterator<string>(out, "\n"), describe);
+    return out.str();
+}
+
+struct Result {
+    Instruments instruments;
+    string output;
+    bool valid;
+};
+
+// Команда преобразует состояние списка и возвращает готовый ответ для main.
+Result execute(Instruments items, const string& line) {
     istringstream in(line);
     string command;
     if (!(in >> command) || command[0] == '#')
-        return true;
+        return {std::move(items), "", true};
 
+    string output;
+    bool valid = false;
     if (command == "ADD") {
         auto instrument = readInstrument(in);
-        if (!instrument || !(in >> ws).eof())
-            return false;
-        instruments.push_back(std::move(instrument));
+        valid = instrument && (in >> ws).eof();
+        if (valid)
+            items.push_back(*instrument);
     } else if (command == "REM") {
-        return removeInstruments(in, instruments);
+        auto matches = readCondition(in);
+        valid = matches && (in >> ws).eof();
+        if (valid) {
+            auto before = items.size();
+            items = removeMatching(items, matches);
+            output = "Удалено: " + to_string(before - items.size()) + "\n";
+        }
     } else if (command == "PRINT" && (in >> ws).eof()) {
-        cout << "Инструментов: " << instruments.size() << '\n';
-        for (const auto& instrument : instruments)
-            instrument->print();
-    } else {
-        return false;
+        output = formatList(items);
+        valid = true;
     }
-    return true;
+    return {std::move(items), output, valid};
 }
 
 int main(int argc, char* argv[]) {
@@ -216,9 +205,13 @@ int main(int argc, char* argv[]) {
         ++number;
         if (number == 1 && line.compare(0, 3, "\xEF\xBB\xBF") == 0)
             line.erase(0, 3);  // Метка UTF-8 BOM в начале файла.
-        if (!execute(line, instruments)) {
+        Result result = execute(std::move(instruments), line);
+        instruments = std::move(result.instruments);
+        if (!result.valid) {
             hasErrors = true;
             cerr << "Ошибка в строке " << number << ": " << line << '\n';
+        } else {
+            cout << result.output;
         }
     }
     return hasErrors || file.bad() ? 1 : 0;

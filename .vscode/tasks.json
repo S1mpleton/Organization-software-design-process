@@ -2,7 +2,7 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "ПР 1 — собрать программу",
+            "label": "ПР 2 — собрать программу",
             "type": "process",
             "command": "g++",
             "args": [
@@ -12,7 +12,7 @@
                 "-pedantic",
                 "main.cpp",
                 "-o",
-                "practice1"
+                "practice2"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -24,12 +24,12 @@
             }
         },
         {
-            "label": "ПР 1 — выполнить файл команд",
-            "dependsOn": "ПР 1 — собрать программу",
+            "label": "ПР 2 — выполнить файл команд",
+            "dependsOn": "ПР 2 — собрать программу",
             "type": "process",
-            "command": "${workspaceFolder}/practice1",
+            "command": "${workspaceFolder}/practice2",
             "windows": {
-                "command": "${workspaceFolder}/practice1.exe"
+                "command": "${workspaceFolder}/practice2.exe"
             },
             "args": [
                 "tests/${input:example}"
