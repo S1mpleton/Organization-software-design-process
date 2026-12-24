@@ -32,7 +32,7 @@ struct Instrument {
     Key key;
     int year;
 
-    Instrument(string type, Key key, int year)
+    Instrument(const string& type, Key key, int year)
         : type(type), key(key), year(year) {}
     virtual ~Instrument() = default;
 
@@ -49,7 +49,7 @@ struct Guitar : Instrument {
     string stringType;
     int strings;
 
-    Guitar(Key key, int year, string stringType, int strings)
+    Guitar(Key key, int year, const string& stringType, int strings)
         : Instrument("гитара", key, year), stringType(stringType), strings(strings) {}
 
     void printDetails() const override {
@@ -61,7 +61,7 @@ struct Piano : Instrument {
     int keys;
     string pianoType;
 
-    Piano(Key key, int year, int keys, string pianoType)
+    Piano(Key key, int year, int keys, const string& pianoType)
         : Instrument("фортепиано", key, year), keys(keys), pianoType(pianoType) {}
 
     void printDetails() const override {
@@ -73,7 +73,7 @@ struct Saxophone : Instrument {
     string material;
     string saxType;
 
-    Saxophone(Key key, int year, string material, string saxType)
+    Saxophone(Key key, int year, const string& material, const string& saxType)
         : Instrument("саксофон", key, year), material(material), saxType(saxType) {}
 
     void printDetails() const override {
