@@ -2,7 +2,28 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "ПР 1 — собрать программу",
+            "label": "Практическая 3 — сравнить три версии",
+            "type": "process",
+            "command": "python3",
+            "windows": {
+                "command": "py"
+            },
+            "args": [
+                "-X",
+                "utf8",
+                "analyze.py"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "clear": true
+            }
+        },
+        {
+            "label": "ПР 3 — собрать программу",
             "type": "process",
             "command": "g++",
             "args": [
@@ -12,7 +33,7 @@
                 "-pedantic",
                 "main.cpp",
                 "-o",
-                "practice1"
+                "practice3"
             ],
             "options": {
                 "cwd": "${workspaceFolder}"
@@ -24,12 +45,12 @@
             }
         },
         {
-            "label": "ПР 1 — выполнить файл команд",
-            "dependsOn": "ПР 1 — собрать программу",
+            "label": "ПР 3 — выполнить файл команд",
+            "dependsOn": "ПР 3 — собрать программу",
             "type": "process",
-            "command": "${workspaceFolder}/practice1",
+            "command": "${workspaceFolder}/practice3",
             "windows": {
-                "command": "${workspaceFolder}/practice1.exe"
+                "command": "${workspaceFolder}/practice3.exe"
             },
             "args": [
                 "tests/${input:example}"

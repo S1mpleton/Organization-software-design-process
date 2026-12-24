@@ -27,14 +27,19 @@ optional<Key> parseKey(const string& name) {
     return nullopt;
 }
 
-struct Instrument {
+class Instrument {
     string type;
     Key key;
     int year;
 
+public:
     Instrument(const string& type, Key key, int year)
         : type(type), key(key), year(year) {}
     virtual ~Instrument() = default;
+
+    const string& getType() const { return type; }
+    Key getKey() const { return key; }
+    int getYear() const { return year; }
 
     virtual void printDetails() const = 0;
 
@@ -45,10 +50,11 @@ struct Instrument {
     }
 };
 
-struct Guitar : Instrument {
+class Guitar : public Instrument {
     string stringType;
     int strings;
 
+public:
     Guitar(Key key, int year, const string& stringType, int strings)
         : Instrument("гитара", key, year), stringType(stringType), strings(strings) {}
 
@@ -57,10 +63,11 @@ struct Guitar : Instrument {
     }
 };
 
-struct Piano : Instrument {
+class Piano : public Instrument {
     int keys;
     string pianoType;
 
+public:
     Piano(Key key, int year, int keys, const string& pianoType)
         : Instrument("фортепиано", key, year), keys(keys), pianoType(pianoType) {}
 
@@ -69,10 +76,11 @@ struct Piano : Instrument {
     }
 };
 
-struct Saxophone : Instrument {
+class Saxophone : public Instrument {
     string material;
     string saxType;
 
+public:
     Saxophone(Key key, int year, const string& material, const string& saxType)
         : Instrument("саксофон", key, year), material(material), saxType(saxType) {}
 
@@ -155,11 +163,11 @@ bool removeInstruments(istringstream& in, Instruments& instruments) {
     int removed = 0;
     for (auto it = instruments.begin(); it != instruments.end();) {
         const Instrument& item = **it;
-        bool match = (field == "тип" && item.type == type) ||
-                     (field == "тональность" && item.key == *key) ||
-                     (field == "год" && op == "<" && item.year < year) ||
-                     (field == "год" && op == ">" && item.year > year) ||
-                     (field == "год" && op == "=" && item.year == year);
+        bool match = (field == "тип" && item.getType() == type) ||
+                     (field == "тональность" && item.getKey() == *key) ||
+                     (field == "год" && op == "<" && item.getYear() < year) ||
+                     (field == "год" && op == ">" && item.getYear() > year) ||
+                     (field == "год" && op == "=" && item.getYear() == year);
         if (match) {
             it = instruments.erase(it);
             ++removed;
